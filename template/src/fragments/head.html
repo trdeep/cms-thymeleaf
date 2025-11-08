@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title, description, keywords)">
+    <meta charSet="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title.contains(site.name)} ? ${title} : ${title} + ' - ' + ${site.name}">页面标题</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" th:content="${description}">
+    <meta name="keywords" th:content="${keywords}">
+    <meta name="author" th:content="${site.author}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" th:href="${site.baseUrl} + ${pagePath}">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" th:content="${site.baseUrl} + ${pagePath}">
+    <meta property="og:title" th:content="${title} + ' - ' + ${site.name}">
+    <meta property="og:description" th:content="${description}">
+    <meta property="og:image" th:content="${site.baseUrl} + ${site.previewImage}">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" th:content="${site.baseUrl} + ${pagePath}">
+    <meta property="twitter:title" th:content="${title} + ' - ' + ${site.name}">
+    <meta property="twitter:description" th:content="${description}">
+    <meta property="twitter:image" th:content="${site.baseUrl} + ${site.previewImage}">
+
+    <!-- Favicon -->
+    <link rel="icon" th:href="@{${site.favicon?:'/images/favicon.ico'}}" type="image/x-icon">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/awesome-pro.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+        }
+    </style>
+
+    <!-- 可访问性和性能优化样式 -->
+    <style>
+
+        /* 为无障碍屏幕阅读器隐藏元素 */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+        
+        /* 图片规范尺寸和响应式 */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* 优化移动体验的触控目标尺寸 */
+        @media (max-width: 640px) {
+            button, .btn, a.btn, [role="button"], input[type="button"], input[type="submit"] {
+                padding: 0.5rem 1rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+
+    <!-- 服务端生成的结构化数据 -->
+    <script th:if="${structuredData != null}" type="application/ld+json" th:utext="${structuredData}"></script>
+    
+    <!-- Additional custom head -->
+    <th:block th:if="${site.additionalHead != null}" th:utext="${site.additionalHead}"></th:block>
+    <!-- End additional custom head -->
+
+    <!-- 预加载关键资源以提高性能 -->
+    <link rel="preconnect" th:href="@{/css/awesome-pro.min.css}">
+    <link rel="preload" as="font" th:href="@{/webfonts/fa-brands-400.woff2}" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" th:href="@{/webfonts/fa-regular-400.woff2}" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" th:href="@{/webfonts/fa-solid-900.woff2}" type="font/woff2" crossorigin>
+</head>
+<body>
+    <!-- Content will be placed here -->
+</body>
+</html> 

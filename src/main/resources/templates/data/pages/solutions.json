@@ -1,0 +1,169 @@
+{
+  "key": "solutions",
+  "pagePath": "solutions",
+  "title": "解决方案",
+  "description": "深圳市树深计算机系统有限公司提供智能制造、智慧零售、智慧农业、智慧物流等多个行业的技术解决方案，满足企业多样化的业务需求，助力企业数字化转型。",
+  "keywords": "智能制造,智慧零售,智慧农业,智慧物流,行业解决方案,物联网解决方案,数字化转型",
+  "headerTitle": "行业解决方案",
+  "headerSubtitle": "针对不同行业的专业技术解决方案，满足多样化的业务需求",
+  
+  "solutionNav": [
+    {
+      "id": "all",
+      "title": "全部方案",
+      "isActive": true
+    },
+    {
+      "id": "manufacturing",
+      "title": "制造业",
+      "isActive": false
+    },
+    {
+      "id": "retail",
+      "title": "零售业",
+      "isActive": false
+    },
+    {
+      "id": "agriculture",
+      "title": "农业",
+      "isActive": false
+    },
+    {
+      "id": "logistics",
+      "title": "物流",
+      "isActive": false
+    },
+    {
+      "id": "education",
+      "title": "教育",
+      "isActive": false
+    },
+    {
+      "id": "healthcare",
+      "title": "医疗",
+      "isActive": false
+    }
+  ],
+  
+  "solutionDetails": [
+    {
+      "id": "manufacturing",
+      "title": "智能制造解决方案",
+      "subtitle": "助力制造企业数字化转型，提升生产效率和管理水平",
+      "sectionTitle": "智能工厂整体解决方案",
+      "description": "针对制造业企业，我们提供从生产管理、设备监控到供应链协同的一体化智能制造解决方案。通过工业物联网技术和大数据分析，实现生产全流程的数字化、可视化和智能化管理。",
+      "image": "https://picsum.photos/seed/manufacturing/600/400",
+      "imageAlt": "智能制造解决方案 - 树深提供智能工厂和生产管理系统",
+      "isImageRight": false,
+      "bgColor": "bg-white",
+      "features": [
+        "生产执行系统(MES)，实现生产全过程追踪与管理",
+        "设备物联网监控系统，实时监测设备运行状态",
+        "智能仓储管理系统，优化库存与物料管理",
+        "供应链协同平台，实现上下游企业高效协作",
+        "生产数据分析系统，提供决策支持",
+        "硬件设计与开发，支持工业设备智能化升级"
+      ],
+      "buttonText": "了解详情",
+      "buttonUrl": "/contact"
+    },
+    {
+      "id": "retail",
+      "title": "智慧零售解决方案",
+      "subtitle": "连接线上线下，打造全渠道零售体验",
+      "sectionTitle": "全渠道零售平台",
+      "description": "为零售企业提供线上线下一体化的全渠道零售解决方案，打通电商、实体店、社交电商等多种销售渠道，提供统一的商品、订单、会员和营销管理。",
+      "image": "https://picsum.photos/seed/retail/600/400",
+      "imageAlt": "智慧零售解决方案 - 树深提供全渠道零售平台开发",
+      "isImageRight": true,
+      "bgColor": "bg-gray-50",
+      "features": [
+        "全渠道电商平台（PC端、移动端、小程序）",
+        "智能门店系统，支持扫码购物、自助结算",
+        "会员管理与精准营销系统",
+        "智能库存管理，实现库存共享",
+        "数据分析平台，掌握消费者行为和喜好"
+      ],
+      "buttonText": "了解详情",
+      "buttonUrl": "/contact"
+    },
+    {
+      "id": "agriculture",
+      "title": "智慧农业解决方案",
+      "subtitle": "科技赋能现代农业，提高产量和质量",
+      "sectionTitle": "农业物联网与智能控制系统",
+      "description": "利用物联网、大数据和人工智能技术，为农业生产提供环境监测、智能控制、病虫害预警等功能，实现科学种植、精准管理，提高农产品产量和质量。",
+      "image": "https://picsum.photos/seed/agriculture/600/400",
+      "imageAlt": "智慧农业解决方案",
+      "isImageRight": false,
+      "bgColor": "bg-white",
+      "features": [
+        "农业环境监测系统（温湿度、光照、土壤、水质等）",
+        "智能灌溉控制系统，实现精准灌溉",
+        "病虫害预警与防治系统",
+        "农产品溯源系统，保障食品安全",
+        "农业大数据分析平台，辅助科学决策"
+      ],
+      "buttonText": "了解详情",
+      "buttonUrl": "/contact"
+    },
+    {
+      "id": "logistics",
+      "title": "智慧物流解决方案",
+      "subtitle": "优化物流配送，提升运营效率",
+      "sectionTitle": "智能物流管理系统",
+      "description": "为物流企业提供仓储管理、配送管理、车辆管理等一体化解决方案，通过物联网和大数据技术，实现物流全流程的可视化管理和智能调度。",
+      "image": "https://picsum.photos/seed/logistics/600/400",
+      "imageAlt": "智慧物流解决方案",
+      "isImageRight": true,
+      "bgColor": "bg-gray-50",
+      "features": [
+        "智能仓储管理系统，提升库存管理效率",
+        "车辆监控与调度系统，优化运力资源",
+        "配送路线规划系统，降低配送成本",
+        "物流轨迹追踪系统，实时掌握货物位置",
+        "物流数据分析平台，辅助运营决策"
+      ],
+      "buttonText": "了解详情",
+      "buttonUrl": "/contact"
+    }
+  ],
+  
+  "moreSolutions": {
+    "title": "更多行业解决方案",
+    "subtitle": "我们为各行各业提供专业的技术解决方案",
+    "items": [
+      {
+        "id": "education",
+        "icon": "fa-solid fa-graduation-cap",
+        "title": "智慧教育解决方案",
+        "description": "为教育机构提供在线教学、教务管理、学生评测等综合性教育信息化解决方案，促进教学质量提升",
+        "buttonText": "了解更多",
+        "buttonUrl": "/contact"
+      },
+      {
+        "id": "healthcare",
+        "icon": "fa-solid fa-hospital",
+        "title": "智慧医疗解决方案",
+        "description": "为医疗机构提供医院信息系统、电子病历、远程诊疗等解决方案，提高医疗服务质量和管理效率",
+        "buttonText": "了解更多",
+        "buttonUrl": "/contact"
+      },
+      {
+        "id": "finance",
+        "icon": "fa-solid fa-landmark",
+        "title": "金融科技解决方案",
+        "description": "为金融机构提供互联网金融平台、风控系统、数据分析等解决方案，助力金融业务创新和风险管理",
+        "buttonText": "了解更多",
+        "buttonUrl": "/contact"
+      }
+    ]
+  },
+  
+  "contactCTA": {
+    "title": "需要定制化解决方案？",
+    "subtitle": "联系我们，根据您的业务需求提供专业定制方案",
+    "buttonText": "免费咨询",
+    "buttonUrl": "/contact"
+  }
+} 

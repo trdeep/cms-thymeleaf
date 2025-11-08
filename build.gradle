@@ -1,0 +1,61 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'org.springframework.boot.experimental.thin-launcher' version '1.0.31.RELEASE'
+
+}
+
+group = 'com.treedeep'
+version = '0.0.1'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    runtimeOnly 'com.h2database:h2'
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+
+tasks.register('copyDependencies', Copy) {
+    from configurations.runtimeClasspath
+    into "${buildDir}/libs/lib"
+}
+
+thinJar {
+    dependsOn copyDependencies
+    doFirst {
+        def libFiles = configurations.runtimeClasspath.files.collect { "lib/${it.name}" }
+        manifest {
+            attributes(
+                    'Main-Class': 'org.springframework.boot.loader.JarLauncher',
+                    'Class-Path': libFiles.join(' '),
+                    'Created-By': 'https://treedeep.cn'
+            )
+        }
+    }
+    doLast {
+        println "Dependencies copied to ${buildDir}/libs/lib"
+    }
+}

@@ -1,0 +1,222 @@
+{
+  "name": "深圳市树深计算机系统有限公司",
+  "shortName": "树深",
+  "code": "treedeep",
+  "author": "树深",
+  "category": "technology",
+  "tags": [
+    "软件开发",
+    "硬件开发",
+    "App开发",
+    "小程序开发",
+    "企业级系统开发",
+    "系统维护",
+    "网站建设",
+    "商城建设",
+    "物联网",
+    "AI",
+    "人工智能"
+  ],
+  "description": "深圳市树深计算机系统有限公司提供专业的软硬件开发定制解决方案，涵盖App、小程序、网站建设、物联网、AI技术服务等，助力企业数字化转型。",
+  "logo": {
+    "header": "/images/logo/header.png",
+    "footer": "/images/logo/footer.png"
+  },
+  "favicon": "/images/favicon.ico",
+  "previewImage": "/images/preview-image.jpg",
+  "defaultLanguage": "zh-CN",
+  "version": "1.0.0",
+  "additionalHead": "<noscript><iframe src=\"https://www.googletagmanager.com/ns.html?id=GTM-W5TKL68Z\" height=\"0\" width=\"0\" style=\"display:none;visibility:hidden\"></iframe></noscript><script>// Google tag (gtag.js)\nwindow.dataLayer = window.dataLayer || [];\n\n(function (w, d, s, l, i) {\n    w[l] = w[l] || [];\n    w[l].push({\n        'gt.start': new Date().getTime(), event: 'gt.js'\n    });\n    var f = d.getElementsByTagName(s)[0],\n        j = d.createElement(s), dl = l !== 'dataLayer' ? '&l=' + l : '';\n    j.async = true;\n    j.src = 'https://www.googletagmanager.com/gtag/js?id=' + i + dl;\n    f.parentNode.insertBefore(j, f);\n\n    gtag('js', new Date());\n    gtag('config', 'G-0NSLT2LHFR');\n\n})(window, document, 'script', 'dataLayer', 'G-0NSLT2LHFR');\n\nfunction gtag() {\n    dataLayer.push(arguments);\n}\n// End Google Tag\n\n// Google Tag Manager\n(function (w, d, s, l, i) {\n    w[l] = w[l] || [];\n    w[l].push({\n        'gtm.start': new Date().getTime(), event: 'gtm.js'\n    });\n    var f = d.getElementsByTagName(s)[0],\n        j = d.createElement(s), dl = l !== 'dataLayer' ? '&l=' + l : '';\n    j.async = true;\n    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;\n    f.parentNode.insertBefore(j, f);\n})(window, document, 'script', 'dataLayer', 'GTM-W5TKL68Z');\n// End Google Tag Manager\n\n\n// Baidu Tongji Code\nvar _hmt = _hmt || [];\n(function () {\n    var hm = document.createElement(\"script\");\n    hm.async = true;\n    hm.src = \"https://hm.baidu.com/hm.js?9bf3f7bf051e567dddffdb108bdbfa09\";\n    var s = document.getElementsByTagName(\"script\")[0];\n    s.parentNode.insertBefore(hm, s);\n})();\n// End Baidu Tongji Code</script>",
+  "additionalFooter": null,
+  "baseUrl": "https://www.treedeep.cn",
+  "footerDescription": "专注于软硬件开发的高新技术企业，为企业提供一站式技术解决方案",
+  "colors": {
+    "primary": "#28a99e",
+    "secondary": "#0F172A",
+    "accent": "#4ecdc4"
+  },
+  "contact": {
+    "phone": "13169919969",
+    "displayPhone": "13169919969【微信同号】",
+    "email": "shushen@treedeep.cn",
+    "address": {
+      "street": "龙岗区吉华路268号 268度园林式文化创意产业园 C302",
+      "city": "深圳市",
+      "region": "广东省",
+      "postalCode": "518000",
+      "country": "CN",
+      "full": "深圳市龙岗区吉华路268号 268度园林式文化创意产业园 C302"
+    }
+  },
+  "menu": [
+    {
+      "key": "index",
+      "title": "首页",
+      "url": "/"
+    },
+    {
+      "key": "about",
+      "title": "关于我们",
+      "url": "/about"
+    },
+    {
+      "key": "services",
+      "title": "业务服务",
+      "url": "/services"
+    },
+    {
+      "key": "solutions",
+      "title": "解决方案",
+      "url": "/solutions"
+    },
+    {
+      "key": "cases",
+      "title": "成功案例",
+      "url": "/cases"
+    },
+    {
+      "key": "news",
+      "title": "新闻动态",
+      "url": "/news"
+    },
+    {
+      "key": "contact",
+      "title": "联系我们",
+      "url": "/contact"
+    }
+  ],
+  "footer": {
+    "quickLinks": {
+      "title": "快速链接",
+      "links": [
+        {
+          "title": "新闻动态",
+          "url": "/news"
+        },
+        {
+          "title": "解决方案",
+          "url": "/solutions"
+        },
+        {
+          "title": "业务服务",
+          "url": "/services"
+        },
+        {
+          "title": "成功案例",
+          "url": "/cases"
+        },
+        {
+          "title": "关于我们",
+          "url": "/about"
+        }
+      ]
+    },
+    "services": {
+      "title": "业务服务",
+      "url": "/services",
+      "items": [
+        {
+          "title": "App/小程序/建站",
+          "url": "/services#app"
+        },
+        {
+          "title": "企业管理系统",
+          "url": "/services#erp"
+        },
+        {
+          "title": "物联网项目",
+          "url": "/services#iot"
+        },
+        {
+          "title": "AI技术服务",
+          "url": "/services#ai"
+        },
+        {
+          "title": "下载中心",
+          "url": "/download"
+        }
+      ]
+    },
+    "contact": {
+      "title": "联系我们",
+      "url": "/contact"
+    },
+    "qrCode": {
+      "title": "扫一扫 · 关注我们",
+      "items": [
+        {
+          "title": "微信公众号",
+          "image": "/images/qrcode-weixin.png",
+          "alt": "树深计算机微信公众号二维码"
+        },
+        {
+          "title": "抖音官方账号",
+          "image": "/images/qrcode-douyin.png",
+          "alt": "树深计算机抖音官方账号二维码"
+        }
+      ]
+    }
+  },
+  "socials": [
+    {
+      "icon": "fa-brands fa-weixin",
+      "url": "javascript:alert('微信「13169919969」感谢您的关注 🤝');"
+    },
+    {
+      "icon": "fa-brands fa-weibo",
+      "url": "https://weibo.com/treedeep"
+    },
+    {
+      "icon": "fa-brands fa-qq",
+      "url": "javascript:alert('那串数字已锁进泛黄的信笺，墨痕褪色处，是年少轻狂的注脚。');"
+    },
+    {
+      "icon": "fa-brands fa-tiktok",
+      "url": "https://v.douyin.com/0DwbcpeliWE/"
+    },
+    {
+      "icon": "fa-solid fa-square-rss",
+      "url": "/blog"
+    }
+  ],
+  "socialLinks": [
+    "https://weibo.com/treedeep",
+    "https://v.douyin.com/0DwbcpeliWE/"
+  ],
+  "copyright": "深圳市树深计算机系统有限公司",
+  "icp": "粤ICP备2023026211号",
+  "pages": [
+    {
+      "key": "index",
+      "path": "/"
+    },
+    {
+      "key": "about",
+      "path": "/about"
+    },
+    {
+      "key": "services",
+      "path": "/services"
+    },
+    {
+      "key": "solutions",
+      "path": "/solutions"
+    },
+    {
+      "key": "cases",
+      "path": "/cases"
+    },
+    {
+      "key": "news",
+      "path": "/news"
+    },
+    {
+      "key": "contact",
+      "path": "/contact"
+    },
+    {
+      "key": "download",
+      "path": "/download"
+    }
+  ]
+} 

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+  <!-- Blog Sidebar Fragment -->
+  <aside th:fragment="blogSidebar(sidebarData)" class="w-full lg:w-1/4 lg:pl-8">
+    <div class="space-y-8">
+      
+      <!-- Author Info -->
+      <div class="bg-white p-6 rounded-lg shadow-md">
+        <h3 class="text-xl font-bold text-secondary mb-4 border-b pb-2" th:text="${sidebarData.author.title}">关于博主</h3>
+        <div class="flex flex-col items-center">
+          <img th:src="@{${sidebarData.author.avatar}}" alt="博主头像" 
+               class="w-24 h-24 rounded-full mb-4 shadow-sm" width="96" height="96">
+          <h4 class="text-lg font-semibold text-gray-800" th:text="${sidebarData.author.name}">树深技术团队</h4>
+          <p class="text-gray-600 text-sm text-center mt-2 mb-4" th:text="${sidebarData.author.bio}">专注于分享技术与行业见解。</p>
+          <div class="flex space-x-3">
+            <a th:each="social : ${sidebarData.author.socials}" 
+               th:href="${social.url}" target="_blank" 
+               th:aria-label="${'在' + social.platform + '上关注博主'}"
+               class="text-gray-500 hover:text-primary transition-colors">
+              <i th:class="${social.icon} + ' text-lg'"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="bg-white p-6 rounded-lg shadow-md">
+        <h3 class="text-xl font-bold text-secondary mb-4 border-b pb-2" th:text="${sidebarData.categories.title}">文章分类</h3>
+        <ul class="space-y-2">
+          <li th:each="category : ${sidebarData.categories.items}">
+            <a th:href="${category.url}" 
+               class="flex justify-between items-center text-gray-700 hover:text-primary transition-colors group">
+              <span th:text="${category.name}">技术分享</span>
+              <span class="text-sm bg-gray-100 group-hover:bg-primary group-hover:text-white text-gray-500 px-2 py-0.5 rounded-full transition-colors" 
+                    th:text="${category.count}">15</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Tags -->
+      <div class="bg-white p-6 rounded-lg shadow-md">
+        <h3 class="text-xl font-bold text-secondary mb-4 border-b pb-2" th:text="${sidebarData.tags.title}">热门标签</h3>
+        <div class="flex flex-wrap gap-2">
+          <a th:each="tag : ${sidebarData.tags.items}" 
+             th:href="${tag.url}" 
+             class="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-sm hover:bg-primary hover:text-white transition-colors"
+             th:style="'font-size: ' + (${tag.size} * 0.1 + 0.8) + 'rem;'" 
+             th:text="${tag.name}">
+            Java
+          </a>
+        </div>
+      </div>
+
+      <!-- Popular Posts -->
+      <div class="bg-white p-6 rounded-lg shadow-md" th:if="${sidebarData.popularPosts != null and !sidebarData.popularPosts.items.empty}">
+        <h3 class="text-xl font-bold text-secondary mb-4 border-b pb-2" th:text="${sidebarData.popularPosts.title}">热门文章</h3>
+        <ul class="space-y-3">
+          <li th:each="post : ${sidebarData.popularPosts.items}">
+            <a th:href="@{${post.url}}" 
+               class="text-gray-700 hover:text-primary transition-colors group text-sm flex items-start">
+              <i class="fa-regular fa-file-lines mr-2 mt-1 text-primary/80 group-hover:text-primary"></i>
+              <span class="line-clamp-2" th:text="${post.title}">文章标题</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Recent Comments -->
+      <div class="bg-white p-6 rounded-lg shadow-md" th:if="${sidebarData.recentComments != null and !sidebarData.recentComments.items.empty}">
+        <h3 class="text-xl font-bold text-secondary mb-4 border-b pb-2" th:text="${sidebarData.recentComments.title}">最新评论</h3>
+        <ul class="space-y-4">
+          <li th:each="comment : ${sidebarData.recentComments.items}" class="flex items-start group hover:bg-gray-50 rounded-md p-1 -m-1 transition-colors duration-300">
+            <span class="relative inline-flex items-center justify-center h-5 w-5 mr-3 flex-shrink-0">
+              <i class="fa-solid fa-comment-dots absolute text-gray-400 group-hover:opacity-0 transition-opacity duration-300"></i>
+              <i class="fa-solid fa-comment-smile absolute text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></i>
+            </span>
+            <div class="text-sm overflow-hidden">
+              <a th:href="@{${comment.postUrl}}" class="block group-hover:text-primary transition-colors">
+                 <span class="font-semibold text-gray-800 group-hover:text-primary transition-colors" th:text="${comment.name}">评论者</span>: 
+                 <span class="text-gray-600 italic line-clamp-2 group-hover:text-gray-800 transition-colors" th:text="${comment.content}">评论内容...</span>
+              </a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Statistics -->
+      <div class="bg-white p-6 rounded-lg shadow-md" th:if="${sidebarData.statistics != null}">
+        <h3 class="text-xl font-bold text-secondary mb-4 border-b pb-2" th:text="${sidebarData.statistics.title}">博客统计</h3>
+        <ul class="space-y-3">
+          <li th:each="stat : ${sidebarData.statistics.items}" class="flex items-center justify-between text-sm text-gray-700">
+            <span class="flex items-center">
+              <i th:class="${stat.icon} + ' mr-2 text-primary/80'"></i>
+              <span th:text="${stat.label}">标签</span>
+            </span>
+            <span class="font-medium" th:text="${stat.value}">值</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Weather Component -->
+      <div class="bg-white p-6 rounded-lg shadow-md" id="weather-widget">
+        <h3 class="text-xl font-bold text-secondary mb-4 border-b pb-2">
+          <i class="fa-solid fa-cloud-sun mr-2"></i>天气预报
+        </h3>
+        <div id="weather-container" class="text-sm">
+          <div id="weather-loading" class="text-center py-4">
+            <i class="fa-solid fa-spinner fa-spin text-2xl text-primary"></i>
+            <p class="mt-2 text-gray-600">正在获取天气信息...</p>
+          </div>
+          <div id="weather-content" class="hidden">
+            <div class="flex justify-between items-center mb-4">
+              <div>
+                <h4 id="weather-location" class="font-semibold text-lg text-gray-800">-</h4>
+                <p id="weather-date" class="text-xs text-gray-500">-</p>
+              </div>
+              <div class="text-right">
+                <p id="weather-temp" class="font-bold text-2xl text-primary">-°C</p>
+                <p id="weather-condition" class="text-sm text-gray-600">-</p>
+              </div>
+            </div>
+            <div id="weather-forecast" class="grid grid-cols-4 gap-1 mt-3 pt-3 border-t border-gray-100">
+              <!-- Forecast items will be inserted here -->
+            </div>
+          </div>
+          <div id="weather-error" class="hidden text-center py-4">
+            <i class="fa-solid fa-triangle-exclamation text-xl text-amber-500"></i>
+            <p class="mt-2 text-gray-600">无法获取天气信息</p>
+            <button id="retry-weather" class="mt-2 text-xs text-primary hover:underline">重试</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Countdown Timer -->
+      <div class="bg-white p-6 rounded-lg shadow-md text-center" 
+           th:if="${sidebarData.countdown != null and sidebarData.countdown.enabled}" 
+           id="countdown-timer-container">
+        <h3 class="text-xl font-bold text-secondary mb-4 flex items-center justify-center" 
+            th:with="nextYear=${#temporals.year(#temporals.createNow()) + 1}" 
+            th:utext="'<i class=\'fa-solid fa-clock-rotate-left mr-2\'></i> 距 <span class=\'text-2xl font-extrabold text-blue-600 animate-pulse\'>「' + ${nextYear} + '」</span> 还剩'">
+          <i class="fa-regular fa-clock mr-2"></i> 新年倒计时
+        </h3>
+        <div id="countdown-display" class="text-2xl font-mono font-bold text-primary tracking-wider">
+          <!-- Countdown will be injected here -->
+          00d 00h 00m 00s
+        </div>
+        <!-- Store target date for JS -->
+        <span id="countdown-target-date" class="hidden" th:text="${sidebarData.countdown.targetDate}"></span>
+      </div>
+
+      <!-- Donation -->
+      <div class="bg-white p-6 rounded-lg shadow-md">
+        <h3 class="text-xl font-bold text-secondary mb-4 border-b pb-2" th:text="${sidebarData.donation.title}">支持我们</h3>
+        <p class="text-gray-600 text-sm mb-4" th:text="${sidebarData.donation.text}">如果觉得文章对您有帮助...</p>
+        <div class="flex justify-around gap-x-3">
+          <!-- WeChat QR Code -->
+          <div class="text-center w-1/2 max-w-[110px]">
+            <div class="relative w-full pt-[142.86%]">
+              <img th:src="@{${sidebarData.donation.wechatQr}}" 
+                   alt="微信赞赏二维码" 
+                   class="absolute top-0 left-0 w-full h-full object-contain" 
+                   width="110" height="157"  
+                   loading="lazy">
+            </div>
+            <p class="text-xs text-gray-500 mt-1">微信赞赏</p> 
+          </div>
+          <!-- Alipay QR Code -->
+          <div class="text-center w-1/2 max-w-[110px]">
+            <div class="relative w-full pt-[142.86%]">
+              <img th:src="@{${sidebarData.donation.alipayQr}}" 
+                   alt="支付宝赞赏二维码" 
+                   class="absolute top-0 left-0 w-full h-full object-contain" 
+                   width="110" height="157"  
+                   loading="lazy">
+            </div>
+            <p class="text-xs text-gray-500 mt-1">支付宝赞赏</p> 
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <script th:fragment="countdownScript" th:inline="javascript">
+    /*<![CDATA[*/
+    const countdownContainer = document.getElementById('countdown-timer-container');
+    if (countdownContainer) {
+        const targetDateStr = document.getElementById('countdown-target-date')?.textContent;
+        const countdownDisplay = document.getElementById('countdown-display');
+
+        if (targetDateStr && countdownDisplay) {
+            const targetDate = new Date(targetDateStr).getTime();
+
+            const updateCountdown = () => {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    countdownDisplay.textContent = "新年快乐!";
+                    clearInterval(countdownInterval);
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Pad with leading zeros
+                const pad = (num) => String(num).padStart(2, '0');
+
+                countdownDisplay.textContent = `${pad(days)}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+            };
+
+            const countdownInterval = setInterval(updateCountdown, 1000);
+            updateCountdown(); // Initial call
+        }
+    }
+    /*]]>*/
+  </script>
+
+  <!-- Weather Script -->
+  <script th:fragment="weatherScript" th:inline="javascript">
+    /*<![CDATA[*/
+    document.addEventListener('DOMContentLoaded', function() {
+      initWeatherWidget();
+    });
+
+    function initWeatherWidget() {
+      const weatherWidget = document.getElementById('weather-widget');
+      if (!weatherWidget) return;
+      
+      const loading = document.getElementById('weather-loading');
+      const content = document.getElementById('weather-content');
+      const error = document.getElementById('weather-error');
+      const retryBtn = document.getElementById('retry-weather');
+      
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function() {
+          showWeatherState('loading');
+          fetchWeatherData();
+        });
+      }
+      
+      fetchWeatherData();
+      
+      function showWeatherState(state) {
+        if (loading) loading.classList.toggle('hidden', state !== 'loading');
+        if (content) content.classList.toggle('hidden', state !== 'content');
+        if (error) error.classList.toggle('hidden', state !== 'error');
+      }
+      
+      function fetchWeatherData() {
+        // First get user's location
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            position => {
+              // Use position to get nearest city from API
+              getCityCode(position.coords.latitude, position.coords.longitude)
+                .then(cityCode => {
+                  if (cityCode) {
+                    // Use city code to get weather forecast
+                    getWeatherForecast(cityCode);
+                  } else {
+                    showWeatherState('error');
+                  }
+                })
+                .catch(() => {
+                  showWeatherState('error');
+                });
+            },
+            () => {
+              // Geolocation error, fallback to IP-based location or default city
+              getWeatherForecast('110101'); // Default to Beijing
+            }
+          );
+        } else {
+          // Geolocation not supported
+          getWeatherForecast('110101'); // Default to Beijing
+        }
+      }
+      
+      function getCityCode(lat, lng) {
+        // Use Amap's reverse geocoding API to convert coordinates to adcode
+        const apiKey = 'ac98839a001dcbcb61120871d81ca596';
+        const geocodeUrl = `https://restapi.amap.com/v3/geocode/regeo?key=${apiKey}&location=${lng},${lat}&extensions=base`;
+        
+        return fetch(geocodeUrl)
+          .then(response => response.json())
+          .then(data => {
+            if (data.status === '1' && data.regeocode && data.regeocode.addressComponent) {
+              // Extract adcode from the response
+              const adcode = data.regeocode.addressComponent.adcode;
+              console.log('Location resolved to adcode:', adcode);
+              return adcode;
+            } else {
+              console.warn('Failed to get adcode from coordinates, using default');
+              return '110101'; // Default to Beijing if geocoding fails
+            }
+          })
+          .catch(error => {
+            console.error('Error during geocoding:', error);
+            return '110101'; // Default to Beijing on error
+          });
+      }
+      
+      function getWeatherForecast(cityCode) {
+        const apiKey = 'ac98839a001dcbcb61120871d81ca596';
+        const apiUrl = `https://restapi.amap.com/v3/weather/weatherInfo?key=${apiKey}&extensions=all&city=${cityCode}`;
+        
+        fetch(apiUrl)
+          .then(response => response.json())
+          .then(data => {
+            if (data.status === '1' && data.forecasts && data.forecasts.length > 0) {
+              displayWeatherData(data.forecasts[0]);
+              showWeatherState('content');
+            } else {
+              showWeatherState('error');
+            }
+          })
+          .catch(() => {
+            showWeatherState('error');
+          });
+      }
+      
+      function displayWeatherData(forecast) {
+        const locationEl = document.getElementById('weather-location');
+        const dateEl = document.getElementById('weather-date');
+        const tempEl = document.getElementById('weather-temp');
+        const conditionEl = document.getElementById('weather-condition');
+        const forecastEl = document.getElementById('weather-forecast');
+        
+        if (locationEl) locationEl.textContent = `${forecast.province} ${forecast.city}`;
+        
+        const today = new Date();
+        const formattedDate = today.toLocaleDateString('zh-CN', { 
+          year: 'numeric', 
+          month: 'long', 
+          day: 'numeric',
+          weekday: 'long'
+        });
+        if (dateEl) dateEl.textContent = formattedDate;
+        
+        if (forecast.casts && forecast.casts.length > 0) {
+          const todayForecast = forecast.casts[0];
+          
+          if (tempEl) tempEl.textContent = `${todayForecast.daytemp}°C`;
+          if (conditionEl) conditionEl.textContent = todayForecast.dayweather;
+          
+          // Display the 4-day forecast
+          if (forecastEl) {
+            forecastEl.innerHTML = '';
+            
+            forecast.casts.forEach((cast, index) => {
+              const dayLabel = index === 0 ? '今天' : 
+                             index === 1 ? '明天' : 
+                             new Date(cast.date).toLocaleDateString('zh-CN', { weekday: 'short' });
+              
+              // Convert date string to formatted date
+              const dateObj = new Date(cast.date);
+              const formattedCastDate = dateObj.toLocaleDateString('zh-CN', {
+                month: 'numeric', 
+                day: 'numeric'
+              });
+              
+              // Create tooltip content with detailed weather info
+              const tooltipContent = `
+                <div class="p-2">
+                  <p class="font-medium text-center mb-1">${formattedCastDate} ${getWeekdayName(cast.week)}</p>
+                  <p class="mb-1"><span class="font-medium">白天:</span> ${cast.dayweather} ${cast.daytemp}°C</p>
+                  <p class="mb-1"><span class="font-medium">夜间:</span> ${cast.nightweather} ${cast.nighttemp}°C</p>
+                  <p class="mb-1"><span class="font-medium">风向:</span> ${cast.daywind}风 ${cast.daypower}级</p>
+                </div>
+              `;
+              
+              const forecastItem = document.createElement('div');
+              forecastItem.className = 'text-center relative group';
+              forecastItem.innerHTML = `
+                <p class="text-xs font-medium ${index === 0 ? 'text-primary' : 'text-gray-600'}">${dayLabel}</p>
+                <div class="relative inline-block my-1 cursor-pointer">
+                  ${getWeatherIcon(cast.dayweather)}
+                  <div class="tooltip opacity-0 invisible group-hover:opacity-100 group-hover:visible absolute bottom-full left-1/2 transform -translate-x-1/2 w-48 bg-white text-xs text-gray-800 rounded-md shadow-lg border border-gray-200 transition-all duration-300 z-10 mb-2">
+                    ${tooltipContent}
+                    <div class="arrow absolute top-full left-1/2 transform -translate-x-1/2 w-4 h-4 overflow-hidden">
+                      <div class="arrow-inner absolute top-0 left-0 transform origin-top-left rotate-45 translate-y-1/2 w-4 h-4 bg-white border-b border-r border-gray-200"></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="text-xs text-gray-800">${cast.daytemp}° / ${cast.nighttemp}°</p>
+              `;
+              
+              forecastEl.appendChild(forecastItem);
+            });
+          }
+        }
+      }
+      
+      function getWeekdayName(weekNumber) {
+        const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+        return weekdays[parseInt(weekNumber) % 7];
+      }
+      
+      function getWeatherIcon(weather) {
+        // Map weather conditions to colorful styled Font Awesome icons
+        const iconMap = {
+          '晴': '<i class="fa-solid fa-sun text-2xl" style="color: #FDB813; text-shadow: 0 0 10px rgba(253, 184, 19, 0.7);"></i>',
+          '多云': '<div class="relative inline-block"><i class="fa-solid fa-cloud text-2xl" style="color: #dde4f0; text-shadow: 0 0 8px rgba(255, 255, 255, 0.8); position: relative; z-index: 1;"></i><i class="fa-solid fa-sun text-xl absolute" style="color: #FDB813; top: 0; left: -4px; z-index: 0;"></i></div>',
+          '阴': '<i class="fa-solid fa-cloud text-2xl" style="color: #A4B0BE; text-shadow: 0 0 8px rgba(164, 176, 190, 0.6);"></i>',
+          '小雨': '<div class="relative inline-block"><i class="fa-solid fa-cloud text-2xl" style="color: #A4B0BE;"></i><i class="fa-solid fa-droplet text-xs absolute" style="color: #4EA6DE; bottom: -3px; left: 3px; transform: rotate(15deg);"></i><i class="fa-solid fa-droplet text-xs absolute" style="color: #4EA6DE; bottom: -3px; left: 9px;"></i></div>',
+          '中雨': '<div class="relative inline-block"><i class="fa-solid fa-cloud text-2xl" style="color: #848d9c;"></i><i class="fa-solid fa-droplet text-xs absolute" style="color: #3498db; bottom: -3px; left: 0px; transform: rotate(15deg);"></i><i class="fa-solid fa-droplet text-xs absolute" style="color: #3498db; bottom: -3px; left: 7px;"></i><i class="fa-solid fa-droplet text-xs absolute" style="color: #3498db; bottom: -3px; left: 14px; transform: rotate(-15deg);"></i></div>',
+          '大雨': '<div class="relative inline-block"><i class="fa-solid fa-cloud text-2xl" style="color: #5c636e;"></i><i class="fa-solid fa-droplet text-sm absolute" style="color: #2176cc; bottom: -5px; left: 0px; transform: rotate(15deg);"></i><i class="fa-solid fa-droplet text-sm absolute" style="color: #2176cc; bottom: -5px; left: 8px;"></i><i class="fa-solid fa-droplet text-sm absolute" style="color: #2176cc; bottom: -5px; left: 16px; transform: rotate(-15deg);"></i></div>',
+          '暴雨': '<div class="relative inline-block"><i class="fa-solid fa-cloud text-2xl" style="color: #4b515d;"></i><i class="fa-solid fa-droplet text-sm absolute" style="color: #1357a0; bottom: -5px; left: -4px; transform: rotate(15deg);"></i><i class="fa-solid fa-droplet text-sm absolute" style="color: #1357a0; bottom: -5px; left: 4px;"></i><i class="fa-solid fa-droplet text-sm absolute" style="color: #1357a0; bottom: -5px; left: 12px;"></i><i class="fa-solid fa-droplet text-sm absolute" style="color: #1357a0; bottom: -5px; left: 20px; transform: rotate(-15deg);"></i></div>',
+          '雷阵雨': '<div class="relative inline-block"><i class="fa-solid fa-cloud text-2xl" style="color: #5c636e;"></i><i class="fa-solid fa-bolt text-sm absolute" style="color: #FFD700; bottom: -5px; left: 0; z-index: 2;"></i><i class="fa-solid fa-droplet text-xs absolute" style="color: #3498db; bottom: -3px; left: 12px;"></i><i class="fa-solid fa-droplet text-xs absolute" style="color: #3498db; bottom: -3px; left: 18px;"></i></div>',
+          '小雪': '<div class="relative inline-block"><i class="fa-solid fa-cloud text-2xl" style="color: #A4B0BE;"></i><i class="fa-regular fa-snowflake text-xs absolute" style="color: #c8e6fe; bottom: -5px; left: 3px;"></i><i class="fa-regular fa-snowflake text-xs absolute" style="color: #c8e6fe; bottom: -5px; left: 12px;"></i></div>',
+          '中雪': '<div class="relative inline-block"><i class="fa-solid fa-cloud text-2xl" style="color: #848d9c;"></i><i class="fa-regular fa-snowflake text-xs absolute" style="color: #c8e6fe; bottom: -5px; left: 0px;"></i><i class="fa-regular fa-snowflake text-xs absolute" style="color: #c8e6fe; bottom: -5px; left: 8px;"></i><i class="fa-regular fa-snowflake text-xs absolute" style="color: #c8e6fe; bottom: -5px; left: 16px;"></i></div>',
+          '大雪': '<div class="relative inline-block"><i class="fa-solid fa-cloud text-2xl" style="color: #5c636e;"></i><i class="fa-regular fa-snowflake text-sm absolute" style="color: #FFFFFF; text-shadow: 0 0 5px rgba(255, 255, 255, 0.8); bottom: -5px; left: -2px;"></i><i class="fa-regular fa-snowflake text-sm absolute" style="color: #FFFFFF; text-shadow: 0 0 5px rgba(255, 255, 255, 0.8); bottom: -5px; left: 8px;"></i><i class="fa-regular fa-snowflake text-sm absolute" style="color: #FFFFFF; text-shadow: 0 0 5px rgba(255, 255, 255, 0.8); bottom: -5px; left: 18px;"></i></div>',
+          '雾': '<i class="fa-solid fa-smog text-2xl" style="color: #dadfe8; text-shadow: 0 0 10px rgba(218, 223, 232, 0.8);"></i>',
+          '霾': '<i class="fa-solid fa-smog text-2xl" style="color: #d0ba7d; text-shadow: 0 0 10px rgba(208, 186, 125, 0.5);"></i>'
+        };
+        
+        // Default icon if weather type not found
+        return iconMap[weather] || '<i class="fa-solid fa-cloud text-2xl" style="color: #A4B0BE;"></i>';
+      }
+    }
+    /*]]>*/
+  </script>
+
+</body>
+</html> 

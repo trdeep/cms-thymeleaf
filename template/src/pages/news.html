@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html th:lang="${site.defaultLanguage?:'zh-CN'}" th:with="currentPage='news'" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${page.title}, ${page.description}, ${page.keywords})}">
+  <title>新闻动态</title>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+  <!-- 导航栏 -->
+  <div th:replace="~{fragments/header :: header(${page.key})}"></div>
+
+  <!-- 页面头部 -->
+  <section class="bg-gradient-to-r from-primary to-accent py-16 sm:py-20 md:py-24 relative">
+    <div class="absolute inset-0 bg-black opacity-20"></div>
+    <div class="container mx-auto px-4 sm:px-6 relative z-10">
+      <div class="text-center text-white">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-shadow" th:text="${page.headerTitle}">新闻动态</h1>
+        <p class="text-lg sm:text-xl text-blue-100 max-w-2xl mx-auto" th:text="${page.headerSubtitle}">
+          了解我们的最新动态和行业资讯</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 新闻分类 -->
+  <section class="py-6 sm:py-8 md:py-10 bg-white border-b">
+    <div class="container mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6">
+        <a th:each="category : ${page.newsCategories}" th:href="'#' + ${category.id}"
+           th:class="'px-3 sm:px-5 py-2 mb-2 rounded-full text-sm sm:text-base transition-custom ' + (${category.isActive} ? 'bg-primary text-white' : 'bg-gray-100 text-gray-700 hover:bg-primary hover:text-white')"
+           th:text="${category.title}">
+          全部新闻
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 新闻列表 -->
+  <section id="all" class="py-12 sm:py-16 md:py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <!-- 置顶新闻项 -->
+        <div th:each="news : ${page.newsList}" th:if="${news.top}"
+             class="bg-blue-50 rounded-xl p-6 mb-8 border-l-4 border-primary shadow-md">
+          <div class="flex items-start gap-4">
+            <div class="shrink-0 w-48 h-32 rounded-lg overflow-hidden hidden sm:block">
+              <img th:src="@{${news.thumbnail}}" th:alt="${news.title} + ' 图片'"
+                   class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center mb-2">
+                <span class="inline-block px-3 py-1 bg-red-100 text-red-600 rounded-full text-xs font-medium mr-2">置顶</span>
+                <span class="inline-block px-3 py-1 bg-blue-100 text-primary rounded-full text-xs font-medium"
+                      th:text="${news.categoryName}">公司动态</span>
+              </div>
+              <h3 class="text-xl font-bold mb-2 text-secondary" th:text="${news.title}">新闻标题</h3>
+              <p class="text-gray-600 mb-3 line-clamp-2" th:text="${news.summary}">
+                新闻摘要...</p>
+              <div class="flex items-center justify-between">
+                <span class="text-gray-500 text-sm">
+                  <i class="fa-regular fa-calendar mr-1"></i>
+                  <span th:text="${news.date}">2023-10-15</span>
+                </span>
+                <a th:href="@{'/news/' + ${news.id}}" class="text-primary font-medium inline-flex items-center hover:underline">
+                  查看详情 <i class="fa-solid fa-arrow-right ml-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 普通新闻项 -->
+        <div th:each="news : ${page.newsList}" th:unless="${news.top}"
+             class="bg-white rounded-xl p-6 mb-8 border border-gray-200 shadow-sm hover:shadow-md transition-custom">
+          <div class="flex items-start gap-4">
+            <div class="shrink-0 w-48 h-32 rounded-lg overflow-hidden hidden sm:block">
+              <img th:src="@{${news.thumbnail}}" th:alt="${news.title} + ' 图片'"
+                   class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center mb-2">
+                <span th:if="${news.category == 'company'}" class="inline-block px-3 py-1 bg-blue-100 text-primary rounded-full text-xs font-medium"
+                      th:text="${news.categoryName}">公司动态</span>
+                <span th:if="${news.category == 'industry'}" class="inline-block px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-xs font-medium"
+                      th:text="${news.categoryName}">行业资讯</span>
+                <span th:if="${news.category == 'tech'}" class="inline-block px-3 py-1 bg-green-100 text-green-600 rounded-full text-xs font-medium"
+                      th:text="${news.categoryName}">技术分享</span>
+              </div>
+              <h3 class="text-xl font-bold mb-2 text-secondary" th:text="${news.title}">新闻标题</h3>
+              <p class="text-gray-600 mb-3 line-clamp-2" th:text="${news.summary}">
+                新闻摘要...</p>
+              <div class="flex items-center justify-between">
+                <span class="text-gray-500 text-sm">
+                  <i class="fa-regular fa-calendar mr-1"></i>
+                  <span th:text="${news.date}">2023-10-15</span>
+                </span>
+                <a th:href="@{'/news/' + ${news.id}}" class="text-primary font-medium inline-flex items-center hover:underline">
+                  查看详情 <i class="fa-solid fa-arrow-right ml-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分页 -->
+        <div class="flex justify-center mt-12" th:if="${page.pagination}">
+          <nav class="inline-flex bg-white rounded-lg shadow-md overflow-hidden">
+            <a href="#" class="px-4 py-2 text-gray-500 hover:text-primary border-r border-gray-200">
+              <i class="fa-solid fa-chevron-left"></i>
+            </a>
+            <a th:each="pageItem : ${page.pagination.pages}"
+               th:href="${pageItem.url}"
+               th:class="'px-4 py-2 ' + (${pageItem.isActive} ? 'bg-primary text-white border-r bg-accent' : 'text-gray-700 hover:text-primary border-r border-gray-200')"
+               th:text="${pageItem.number}">1</a>
+            <a href="#" class="px-4 py-2 text-gray-500 hover:text-primary">
+              <i class="fa-solid fa-chevron-right"></i>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 订阅 -->
+  <section class="py-10 sm:py-12 md:py-16 bg-gradient-to-r from-primary to-accent text-white relative">
+    <div class="absolute inset-0 bg-black opacity-30"></div>
+    <div class="container mx-auto px-4 sm:px-6 relative z-10">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-bold mb-4" th:text="${page.subscribe.title}">订阅我们的资讯</h2>
+        <p class="text-white mb-6 sm:mb-8" th:text="${page.subscribe.subtitle}">及时获取行业资讯和公司动态，掌握技术发展趋势</p>
+
+        <form class="flex flex-col sm:flex-row gap-4">
+          <input type="email" th:placeholder="${page.subscribe.placeholderText}"
+                 class="flex-1 px-4 py-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-accent outline-none">
+          <button type="submit"
+                  class="bg-white text-primary font-medium px-6 py-3 rounded-lg shadow-lg hover:bg-gray-100 transition-custom whitespace-nowrap"
+                  th:text="${page.subscribe.buttonText}">
+            立即订阅
+          </button>
+        </form>
+
+        <p class="text-sm text-white mt-4 opacity-80" th:text="${page.subscribe.privacyText}">
+          我们会严格保护您的隐私，绝不会向第三方泄露您的信息</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

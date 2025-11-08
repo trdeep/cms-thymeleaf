@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html th:lang="${site.defaultLanguage?:'zh-CN'}" th:with="currentPage='solutions'" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${page.title}, ${page.description}, ${page.keywords})}">
+  <title>解决方案</title>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+  <!-- 导航栏 -->
+  <div th:replace="~{fragments/header :: header(${page.key})}"></div>
+
+  <!-- 页面头部 -->
+  <section class="bg-gradient-to-r from-primary to-accent py-16 sm:py-20 md:py-24 relative">
+    <div class="absolute inset-0 bg-black opacity-20"></div>
+    <div class="container mx-auto px-4 sm:px-6 relative z-10">
+      <div class="text-center text-white">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-shadow" th:text="${page.headerTitle}">行业解决方案</h1>
+        <p class="text-lg sm:text-xl text-blue-100 max-w-2xl mx-auto" th:text="${page.headerSubtitle}">
+          针对不同行业的专业技术解决方案，满足多样化的业务需求</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 解决方案分类 -->
+  <section class="py-6 sm:py-8 md:py-10 bg-white border-b">
+    <div class="container mx-auto px-4 sm:px-6">
+      <div class="flex flex-wrap justify-center gap-3 sm:gap-4 md:gap-6">
+        <a th:each="nav : ${page.solutionNav}" th:href="'#' + ${nav.id}"
+           th:class="'px-3 sm:px-5 py-2 mb-2 rounded-full text-sm sm:text-base transition-custom ' + (${nav.isActive} ? 'bg-primary text-white' : 'bg-gray-100 text-gray-700 hover:bg-primary hover:text-white')" 
+           th:text="${nav.title}">
+          全部方案
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 解决方案详情 -->
+  <th:block th:each="solution : ${page.solutionDetails}">
+    <section th:id="${solution.id}" th:class="'py-12 sm:py-16 md:py-20 ' + ${solution.bgColor}">
+      <div class="container mx-auto px-4 sm:px-6">
+        <div class="text-center mb-8 sm:mb-12 md:mb-16" th:if="${solution.title}">
+          <h2 class="text-2xl sm:text-3xl font-bold text-secondary mb-4" th:text="${solution.title}">智能制造解决方案</h2>
+          <p class="text-gray-600 max-w-3xl mx-auto" th:text="${solution.subtitle}">助力制造企业数字化转型，提升生产效率和管理水平</p>
+        </div>
+
+        <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
+          <!-- 图片 (左侧布局) -->
+          <div th:if="${solution.isImageRight}" class="lg:w-1/2 mb-8 lg:mb-0">
+            <img th:src="@{${solution.image}}" th:alt="${solution.imageAlt}"
+                 class="rounded-lg shadow-xl w-full h-auto">
+          </div>
+          
+          <!-- 内容 -->
+          <div class="lg:w-1/2" th:classappend="${!solution.isImageRight ? 'order-2 lg:order-1' : ''}">
+            <h3 class="text-xl sm:text-2xl font-bold text-secondary mb-4 sm:mb-6" th:text="${solution.sectionTitle}">方案标题</h3>
+            <p class="text-gray-600 mb-4 sm:mb-6 leading-relaxed" th:text="${solution.description}">
+              方案描述
+            </p>
+
+            <div class="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
+              <div th:each="feature : ${solution.features}" class="flex items-start">
+                <i class="fa-solid fa-check text-primary mt-1 mr-2 sm:mr-3"></i>
+                <p class="text-gray-600" th:text="${feature}">功能特点</p>
+              </div>
+            </div>
+
+            <a th:href="@{${solution.buttonUrl}}"
+               class="bg-primary text-white font-medium px-6 py-3 rounded-lg shadow-md hover:bg-accent transition-custom inline-block"
+               th:text="${solution.buttonText}">
+              了解详情
+            </a>
+          </div>
+          
+          <!-- 图片（右侧布局） -->
+          <div th:if="${!solution.isImageRight}" class="lg:w-1/2 order-1 lg:order-2 mb-8 lg:mb-0">
+            <img th:src="@{${solution.image}}" th:alt="${solution.imageAlt}"
+                 class="rounded-lg shadow-xl w-full h-auto">
+          </div>
+        </div>
+      </div>
+    </section>
+  </th:block>
+
+  <!-- 更多解决方案概览 - 可滑动版本 -->
+  <section class="py-12 sm:py-16 md:py-20 bg-white">
+    <div class="container mx-auto px-4 sm:px-6">
+      <div class="text-center mb-8 sm:mb-12 md:mb-16">
+        <h2 class="text-2xl sm:text-3xl font-bold text-secondary mb-4" th:text="${page.moreSolutions.title}">更多行业解决方案</h2>
+        <p class="text-gray-600 max-w-3xl mx-auto" th:text="${page.moreSolutions.subtitle}">我们为各行各业提供专业的技术解决方案</p>
+      </div>
+
+      <!-- 滑动容器和控制按钮 -->
+      <div class="relative">
+        <!-- 左侧滑动按钮 -->
+        <button id="slideLeft" class="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-12 z-10 bg-white rounded-full shadow-lg w-10 h-10 flex items-center justify-center hover:bg-gray-100 focus:outline-none border border-gray-200 hidden md:flex">
+          <i class="fa-solid fa-chevron-left text-primary"></i>
+        </button>
+        
+        <!-- 滑动容器 -->
+        <div id="solutionsSlider" class="flex overflow-x-auto gap-6 md:gap-8 pb-4 snap-x scroll-smooth no-scrollbar">
+          <div th:each="item : ${page.moreSolutions.items}" th:id="${item.id}" 
+               class="flex-shrink-0 w-full sm:w-[calc(100%/2-12px)] md:w-[calc(100%/3-16px)] bg-gray-50 rounded-xl p-6 sm:p-8 shadow-md hover:shadow-lg transition-custom snap-start">
+            <div class="text-primary text-4xl mb-4">
+              <i th:class="${item.icon}"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-3 text-secondary" th:text="${item.title}">解决方案标题</h3>
+            <p class="text-gray-600 mb-4" th:text="${item.description}">
+              解决方案描述</p>
+            <a th:href="@{${item.buttonUrl}}" class="text-primary font-medium inline-flex items-center hover:underline">
+              <span th:text="${item.buttonText}">了解更多</span> <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+        
+        <!-- 右侧滑动按钮 -->
+        <button id="slideRight" class="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-12 z-10 bg-white rounded-full shadow-lg w-10 h-10 flex items-center justify-center hover:bg-gray-100 focus:outline-none border border-gray-200 hidden md:flex">
+          <i class="fa-solid fa-chevron-right text-primary"></i>
+        </button>
+      </div>
+      
+      <!-- 滑动指示器 -->
+      <div class="flex justify-center mt-6 gap-2">
+        <span id="scrollIndicator" class="flex gap-1.5">
+          <!-- 指示器将由JS动态生成 -->
+        </span>
+      </div>
+    </div>
+    
+    <!-- 滑动功能的JavaScript -->
+    <script th:inline="javascript">
+      document.addEventListener('DOMContentLoaded', function() {
+        const slider = document.getElementById('solutionsSlider');
+        const slideLeftBtn = document.getElementById('slideLeft');
+        const slideRightBtn = document.getElementById('slideRight');
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        
+        // 如果滑块不存在，则退出
+        if (!slider) return;
+        
+        // 计算滑块项目数和可见项目数
+        const items = slider.querySelectorAll('[id]');
+        const itemCount = items.length;
+        
+        // 获取当前可见项目数
+        const getVisibleCount = () => {
+          if (window.innerWidth >= 768) {
+            return 3; // 桌面设备显示3个
+          } else if (window.innerWidth >= 640) {
+            return 2; // 平板设备显示2个
+          } else {
+            return 1; // 手机设备显示1个
+          }
+        };
+        
+        // 检查是否需要滑动控制
+        const checkIfNeedsControls = () => {
+          const visibleCount = getVisibleCount();
+          const needsControls = itemCount > visibleCount;
+          
+          // 控制滑动按钮显示
+          if (slideLeftBtn && slideRightBtn) {
+            if (needsControls) {
+              slideLeftBtn.classList.remove('hidden');
+              slideLeftBtn.classList.add('md:flex');
+              slideRightBtn.classList.remove('hidden');
+              slideRightBtn.classList.add('md:flex');
+            } else {
+              slideLeftBtn.classList.add('hidden');
+              slideLeftBtn.classList.remove('md:flex');
+              slideRightBtn.classList.add('hidden');
+              slideRightBtn.classList.remove('md:flex');
+            }
+          }
+          
+          // 控制指示器显示
+          if (scrollIndicator) {
+            scrollIndicator.parentElement.style.display = needsControls ? 'flex' : 'none';
+          }
+          
+          // 移除滑动容器的样式
+          if (!needsControls) {
+            slider.classList.remove('overflow-x-auto');
+            slider.classList.remove('snap-x');
+            slider.classList.remove('scroll-smooth');
+            slider.classList.add('justify-center');
+          } else {
+            slider.classList.add('overflow-x-auto');
+            slider.classList.add('snap-x');
+            slider.classList.add('scroll-smooth');
+            slider.classList.remove('justify-center');
+          }
+          
+          return needsControls;
+        };
+        
+        // 创建滑动指示器
+        const createIndicators = () => {
+          scrollIndicator.innerHTML = '';
+          const visibleCount = getVisibleCount();
+          const pageCount = Math.ceil(itemCount / visibleCount);
+          
+          // 只有在需要分页时才创建指示器
+          if (itemCount <= visibleCount) {
+            return;
+          }
+          
+          for (let i = 0; i < pageCount; i++) {
+            const dot = document.createElement('button');
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-gray-300 hover:bg-primary transition-colors';
+            dot.setAttribute('data-index', i);
+            dot.onclick = () => scrollToPage(i);
+            
+            if (i === 0) {
+              dot.classList.remove('bg-gray-300');
+              dot.classList.add('bg-primary');
+            }
+            
+            scrollIndicator.appendChild(dot);
+          }
+        };
+        
+        // 滚动到指定页
+        const scrollToPage = (pageIndex) => {
+          const visibleCount = getVisibleCount();
+          const itemWidth = slider.querySelector('[id]').offsetWidth;
+          const scrollAmount = pageIndex * visibleCount * itemWidth;
+          
+          slider.scrollTo({
+            left: scrollAmount,
+            behavior: 'smooth'
+          });
+          
+          // 更新指示器
+          const dots = scrollIndicator.querySelectorAll('button');
+          dots.forEach((dot, i) => {
+            if (i === pageIndex) {
+              dot.classList.remove('bg-gray-300');
+              dot.classList.add('bg-primary');
+            } else {
+              dot.classList.remove('bg-primary');
+              dot.classList.add('bg-gray-300');
+            }
+          });
+        };
+        
+        // 向左滑动
+        const slideLeft = () => {
+          const visibleCount = getVisibleCount();
+          const itemWidth = slider.querySelector('[id]').offsetWidth;
+          const currentScroll = slider.scrollLeft;
+          const scrollAmount = currentScroll - (visibleCount * itemWidth);
+          
+          slider.scrollTo({
+            left: scrollAmount,
+            behavior: 'smooth'
+          });
+        };
+        
+        // 向右滑动
+        const slideRight = () => {
+          const visibleCount = getVisibleCount();
+          const itemWidth = slider.querySelector('[id]').offsetWidth;
+          const currentScroll = slider.scrollLeft;
+          const scrollAmount = currentScroll + (visibleCount * itemWidth);
+          
+          slider.scrollTo({
+            left: scrollAmount,
+            behavior: 'smooth'
+          });
+        };
+        
+        // 监听滚动事件
+        slider.addEventListener('scroll', () => {
+          // 如果不需要控制，则不处理滚动事件
+          if (!checkIfNeedsControls()) return;
+          
+          const visibleCount = getVisibleCount();
+          const itemWidth = slider.querySelector('[id]').offsetWidth;
+          const currentPage = Math.round(slider.scrollLeft / (visibleCount * itemWidth));
+          
+          // 更新指示器
+          const dots = scrollIndicator.querySelectorAll('button');
+          dots.forEach((dot, i) => {
+            if (i === currentPage) {
+              dot.classList.remove('bg-gray-300');
+              dot.classList.add('bg-primary');
+            } else {
+              dot.classList.remove('bg-primary');
+              dot.classList.add('bg-gray-300');
+            }
+          });
+        });
+        
+        // 添加按钮事件
+        if (slideLeftBtn) {
+          slideLeftBtn.addEventListener('click', slideLeft);
+        }
+        if (slideRightBtn) {
+          slideRightBtn.addEventListener('click', slideRight);
+        }
+        
+        // 窗口大小改变时重新计算
+        window.addEventListener('resize', () => {
+          checkIfNeedsControls();
+          createIndicators();
+        });
+        
+        // 初始化
+        checkIfNeedsControls();
+        createIndicators();
+      });
+    </script>
+    
+    <style>
+      /* 隐藏滚动条但保留功能 */
+      .no-scrollbar {
+        -ms-overflow-style: none;  /* IE 和 Edge */
+        scrollbar-width: none;  /* Firefox */
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none; /* Chrome, Safari 和 Opera */
+      }
+    </style>
+  </section>
+
+  <!-- 合作咨询 -->
+  <section class="py-10 sm:py-12 md:py-16 bg-gradient-to-r from-primary to-accent text-white">
+    <div class="container mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between">
+        <div class="mb-6 md:mb-0 text-center md:text-left">
+          <h2 class="text-xl sm:text-2xl md:text-3xl font-bold mb-2" th:text="${page.contactCTA.title}">需要定制化解决方案？</h2>
+          <p class="text-blue-100" th:text="${page.contactCTA.subtitle}">联系我们，根据您的业务需求提供专业定制方案</p>
+        </div>
+        <a th:href="@{${page.contactCTA.buttonUrl}}"
+           class="bg-white text-primary font-medium px-6 sm:px-8 py-3 rounded-lg shadow-lg hover:bg-opacity-90 transition-custom"
+           th:text="${page.contactCTA.buttonText}">
+          免费咨询
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html> 

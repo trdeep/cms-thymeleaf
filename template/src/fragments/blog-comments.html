@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+  <!-- Blog Comments Fragment -->
+  <section th:fragment="blogComments(postId, comments)" class="mt-10 pt-6 border-t">
+    <h3 class="text-2xl font-bold text-secondary mb-6">评论区</h3>
+
+    <!-- Comment Form -->
+    <div class="mb-8 bg-gray-50 p-6 rounded-lg shadow-sm">
+      <h4 class="text-lg font-semibold text-gray-800 mb-4">发表评论</h4>
+      <!-- Restore method="post", remove form ID -->
+      <form action="#" th:action="@{/blog/{id}/comments(id=${postId})}" method="post">
+          <!-- Keep hidden postId and CSRF token -->
+        <input type="hidden" name="postId" th:value="${postId}"/>
+        <input type="hidden" th:if="${_csrf}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+        <div class="mb-4">
+          <label for="commenterName" class="block text-sm font-medium text-gray-700 mb-1">昵称 <span class="text-red-500">*</span></label>
+          <input type="text" id="commenterName" name="name" required 
+                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+        </div>
+        <div class="mb-4">
+          <label for="commenterEmail" class="block text-sm font-medium text-gray-700 mb-1">邮箱 (不会公开)</label>
+          <input type="email" id="commenterEmail" name="email" 
+                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+        </div>
+        <div class="mb-4">
+          <label for="commentContent" class="block text-sm font-medium text-gray-700 mb-1">评论内容 <span class="text-red-500">*</span></label>
+          <textarea id="commentContent" name="content" rows="4" required
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+        </div>
+        <div>
+          <!-- Remove button ID -->
+          <button type="submit"
+                  class="bg-primary text-white font-medium px-6 py-2 rounded-lg shadow-md hover:bg-accent transition-colors">
+            提交评论
+          </button>
+          <!-- Removed message display areas -->
+        </div>
+      </form>
+    </div>
+
+    <!-- Comment List -->
+    <div class="space-y-6">
+      <h4 class="text-xl font-semibold text-gray-800 mb-4" th:if="${comments != null and !comments.empty}">
+        <span th:text="${#lists.size(comments)}">0</span> 条评论
+      </h4>
+      <p th:if="${comments == null or comments.empty}" class="text-gray-600">暂无评论，快来抢沙发吧！</p>
+      
+      <div id="commentListContainer">
+        <!-- Single Comment (Loop this part) -->
+        <div th:each="comment : ${comments}" class="flex items-start space-x-4 border-b pb-4 last:border-b-0 last:pb-0 mb-4">
+          <!-- Use default avatar directly since Comment entity doesn't have an avatar field -->
+          <img th:src="@{/images/avatars/default.png}" alt="用户头像" 
+               class="w-10 h-10 rounded-full flex-shrink-0" width="40" height="40">
+          <div class="flex-1">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-semibold text-secondary" th:text="${comment.name}">评论者昵称</span>
+              <time class="text-xs text-gray-500" 
+                    th:datetime="${#temporals.format(comment.date, 'yyyy-MM-dd HH:mm')}" 
+                    th:text="${#temporals.format(comment.date, 'yyyy-MM-dd HH:mm')}">2024-04-18 10:30</time>
+            </div>
+            <p class="text-gray-700 leading-relaxed" th:text="${comment.content}">
+              这里是评论的内容。
+            </p>
+          </div>
+        </div>
+        <!-- End Single Comment -->
+      </div>
+      
+    </div>
+
+    <!-- Removed script block -->
+  </section>
+
+</body>
+</html> 

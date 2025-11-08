@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+  <header th:fragment="header(activePage)" class="sticky top-0 z-50 bg-white shadow-md">
+    
+    <nav class="container mx-auto px-4 sm:px-6 py-2 sm:py-3 flex justify-between items-center">
+      <a href="/" class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0 w-auto">
+        <span class="text-primary text-3xl"><i class="fa-solid"></i></span>
+        <span class="font-bold text-xl text-secondary">
+          <img th:src="@{${site.logo.header}}" th:alt="${site.name} + ' Logo'" class="h-auto w-full max-w-[140px] sm:max-w-[180px] md:max-w-[200px]">
+        </span>
+      </a>
+
+      <!-- 移动端菜单按钮 -->
+      <div class="md:hidden">
+        <button id="menu-toggle" class="text-gray-500 hover:text-primary focus:outline-none">
+          <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+      </div>
+
+      <!-- 桌面端导航 -->
+      <div class="hidden md:flex space-x-3 lg:space-x-5 xl:space-x-8 items-center text-sm lg:text-base">
+        <a th:each="menuItem : ${site.menu}" 
+           th:href="@{${menuItem.url}}" 
+           th:class="${menuItem.key == activePage} ? 'text-primary font-medium hover:text-opacity-80 transition-custom' : 'text-gray-600 font-medium hover:text-primary transition-custom'"
+           th:text="${menuItem.title}">菜单项</a>
+      </div>
+    </nav>
+
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg rounded-b-lg">
+      <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+        <a th:each="menuItem, iterStat : ${site.menu}" 
+           th:href="@{${menuItem.url}}"
+           th:class="${menuItem.key == activePage} ? 'text-primary font-medium py-2' + (${!iterStat.last} ? ' border-b border-gray-100' : '') : 'text-gray-600 font-medium py-2 hover:text-primary' + (${!iterStat.last} ? ' border-b border-gray-100' : '')"
+           th:text="${menuItem.title}">菜单项</a>
+      </div>
+    </div>
+  </header>
+</body>
+</html> 

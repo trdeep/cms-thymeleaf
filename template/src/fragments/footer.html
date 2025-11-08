@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer th:fragment="footer" class="bg-gray-800 text-gray-300">
+    <div class="container mx-auto px-6 py-10">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
+            <div class="md:col-span-1">
+                <a href="/" class="flex items-center space-x-3 mb-6">
+                    <img th:src="@{${site.logo.footer}}" width="200" height="80"
+                         th:alt="${site.name} + ' Logo 页脚'">
+                </a>
+                <p class="mb-6" th:text="${site.footerDescription}">
+                    专注于软硬件开发的高新技术企业，为企业提供一站式技术解决方案
+                </p>
+                <div class="flex space-x-4">
+                    <a th:each="social : ${site.socials}"
+                       th:href="${social.url}"
+                       th:attr="target=${social.url.startsWith('javascript:')} ? '_self' : '_blank'"
+                       class="text-gray-400 hover:text-white">
+                        <i th:class="${social.icon} + ' text-xl'"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:col-span-1">
+                <h3 class="text-lg font-bold mb-6" th:text="${site.footer.quickLinks.title}">快速链接</h3>
+                <ul class="space-y-4">
+                    <li th:each="link : ${site.footer.quickLinks.links}">
+                        <a th:href="@{${link.url}}" class="hover:text-white transition-custom" th:text="${link.title}">链接</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-1">
+                <h3 class="text-lg font-bold mb-6 hover:text-white transition-custom">
+                    <a th:href="@{${site.footer.services.url}}" th:text="${site.footer.services.title}">业务服务</a>
+                </h3>
+                <ul class="space-y-4">
+                    <li th:each="service : ${site.footer.services.items}">
+                        <a th:href="@{${service.url}}" class="hover:text-white transition-custom"
+                           th:text="${service.title}">服务</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-1">
+                <h3 class="text-lg font-bold mb-6 hover:text-white transition-custom">
+                    <a th:href="@{${site.footer.contact.url}}" th:text="${site.footer.contact.title}">联系我们</a>
+                </h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <i class="fa-solid fa-location-dot mt-1 mr-3"></i>
+                        <a id="footer-map-directions" target="_blank" class="hover:text-white transition-custom"
+                           th:text="${site.contact.address.full}">地址</a>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa-solid fa-phone mr-3"></i>
+                        <span>
+                <a th:href="'tel:' + ${site.contact.phone}" class="hover:text-white transition-custom"
+                   th:text="${site.contact.displayPhone}">电话</a>
+              </span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fa-solid fa-envelope mr-3"></i>
+                        <span>
+                <a th:href="'mailto:' + ${site.contact.email}" class="hover:text-white transition-custom"
+                   th:text="${site.contact.email}">邮箱</a>
+              </span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-1">
+                <h3 class="text-base sm:text-lg font-bold mb-4 sm:mb-6" th:text="${site.footer.qrCode.title}">扫一扫 ·
+                    关注我们</h3>
+                <div class="flex flex-row space-x-0 sm:space-x-2 justify-center mx-auto max-w-[240px] sm:max-w-none">
+                    <div th:each="qr : ${site.footer.qrCode.items}" class="flex flex-col items-center w-[45%] sm:w-1/2">
+                        <img th:src="@{${qr.image}}" th:alt="${qr.alt}"
+                             class="w-full h-auto max-w-[100px] sm:max-w-[120px] md:max-w-[160px] mb-2">
+                        <p class="text-xs sm:text-sm" th:text="${qr.title}">二维码</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-700 mt-8 sm:mt-10 pt-6 text-center text-sm">
+            <p>
+                <span>Copyright &copy;</span>
+                <span th:text="${#dates.format(#dates.createNow(), 'yyyy')}">2021</span>
+                <span th:if="${site.copyright}" th:text="${site.copyright}"> 深圳市树深计算机系统有限公司</span>
+                <a href="https://beian.miit.gov.cn/" target="_blank" class="hover:text-white transition-custom">
+                    <span th:if="${site.icp}" th:text="${site.icp}">粤ICP备XXXXXXXX号</span>
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <!-- 浮动返回顶部按钮 -->
+    <button id="backToTop"
+            class="fixed bottom-6 right-6 z-50 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-accent hover:scale-110 active:scale-95">
+        <i class="fa-solid fa-arrow-up text-lg"></i>
+    </button>
+
+    <script async th:src="@{/js/bundle.min.js}"></script>
+    
+    <!-- Additional custom footer -->
+    <th:block th:if="${site.additionalFooter != null}" th:utext="${site.additionalFooter}"></th:block>
+    <!-- End additional custom footer -->
+</footer>
+</body>
+</html> 

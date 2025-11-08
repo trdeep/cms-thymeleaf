@@ -1,0 +1,153 @@
+{
+  "key": "about",
+  "pagePath": "/about.html",
+  "title": "关于我们",
+  "description": "深圳市树深计算机系统有限公司是专注于软硬件开发的高新技术企业，提供App开发、小程序开发、网站建设、物联网等一站式解决方案。了解我们的发展历程、使命与愿景。",
+  "keywords": "树深,深圳软件开发,APP开发,小程序开发,企业网站建设,物联网开发,软硬件开发",
+  "headerTitle": "关于我们",
+  "headerSubtitle": "了解树深的发展历程和企业文化",
+  "companyIntro": {
+    "title": "公司简介",
+    "content": "<p class=\"text-gray-600 mb-4 sm:mb-6 leading-relaxed\">深圳市树深计算机系统有限公司成立于2021年9月，是一家专注于软硬件开发的高新技术企业。公司总部位于深圳市龙岗区吉华路268号，拥有一支由资深工程师和设计师组成的专业团队。</p><p class=\"text-gray-600 mb-4 sm:mb-6 leading-relaxed\">多年来，树深始终秉承\"专业、创新、诚信、共赢\"的企业理念，致力于为企业提供一站式软硬件开发解决方案。我们的业务涵盖App开发、小程序开发、网站建设、商城建设、企业管理系统、系统维护、二次开发、物联网项目和硬件开发等多个领域。</p><p class=\"text-gray-600 mb-4 sm:mb-6 leading-relaxed\">近年来，公司积极布局人工智能领域，组建了专业的AI技术团队，重点开展大语言模型应用开发、计算机视觉解决方案、智能推荐系统等AI技术服务。通过AI赋能各行业客户，帮助企业实现智能化升级和效率提升。</p><p class=\"text-gray-600 leading-relaxed\">凭借丰富的行业经验和先进的技术实力，我们已成功为众多企业客户提供了专业的技术服务，帮助他们实现数字化转型，提升竞争力。未来，我们将继续秉持初心，不断创新，为客户创造更大的价值。</p>",
+    "image": "https://cdn.seovx.com/?mom=302",
+    "imageAlt": "树深公司办公环境"
+  },
+  "missionVision": {
+    "title": "使命与愿景",
+    "subtitle": "我们致力于通过技术创新，为客户创造价值，推动行业发展",
+    "mission": {
+      "title": "我们的使命",
+      "icon": "fa-solid fa-bullseye",
+      "content": "提供卓越的软硬件解决方案，助力企业数字化转型，推动行业技术进步。通过持续创新和精益求精的服务，与客户共同成长，创造共赢的商业生态。"
+    },
+    "vision": {
+      "title": "我们的愿景",
+      "icon": "fa-solid fa-binoculars",
+      "content": "成为软硬件开发领域的领先企业，以创新技术引领行业发展，打造国际化的技术服务品牌。让我们的解决方案为更多企业创造价值，共同构建智能、高效的数字未来。"
+    }
+  },
+  "coreValues": {
+    "title": "核心价值观",
+    "subtitle": "我们的企业文化和价值观引导着我们的决策和行动",
+    "values": [
+      {
+        "title": "专业",
+        "icon": "fa-solid fa-user-tie",
+        "description": "追求技术专业和服务专业，不断学习和提升，确保为客户提供高质量的解决方案"
+      },
+      {
+        "title": "创新",
+        "icon": "fa-solid fa-lightbulb",
+        "description": "鼓励创新思维和实践，拥抱新技术，探索新方法，不断突破自我，推动行业进步"
+      },
+      {
+        "title": "诚信",
+        "icon": "fa-solid fa-handshake",
+        "description": "恪守诚信原则，言行一致，信守承诺，建立长期互信的客户关系和合作伙伴关系"
+      },
+      {
+        "title": "共赢",
+        "icon": "fa-solid fa-chart-line",
+        "description": "追求与客户、员工和合作伙伴的共同发展，创造共享价值，实现可持续增长"
+      }
+    ]
+  },
+  "history": {
+    "title": "发展历程",
+    "subtitle": "树深的成长与创新之路",
+    "milestones": [
+      {
+        "year": "2024年",
+        "title": "AI技术创新",
+        "description": "组建专业AI技术团队，成功研发多个大语言模型应用和计算机视觉解决方案，并推出AI技术服务，帮助客户实现业务智能化升级。"
+      },
+      {
+        "year": "2023年",
+        "title": "全面发展",
+        "description": "公司获评高新技术企业，进一步完善一站式软硬件开发服务体系，与多家知名企业建立战略合作关系。"
+      },
+      {
+        "year": "2021年",
+        "title": "硬件研发",
+        "description": "拓展硬件开发业务，组建硬件研发团队，开始提供软硬件一体化解决方案。"
+      },
+      {
+        "year": "2019年",
+        "title": "技术创新",
+        "description": "成立技术研发中心，开始涉足物联网技术研发和应用，推出首个智慧农业解决方案。"
+      },
+      {
+        "year": "2017年",
+        "title": "业务扩展",
+        "description": "公司业务范围扩展至移动应用开发和微信小程序开发，团队规模扩大一倍，完成多个大型项目。"
+      },
+      {
+        "year": "2015年",
+        "title": "公司成立",
+        "description": "深圳市树深计算机系统有限公司正式成立，初期专注于企业管理系统开发和网站建设服务。"
+      }
+    ]
+  },
+  "team": {
+    "title": "核心团队",
+    "subtitle": "专业的团队是我们最宝贵的资产",
+    "members": [
+      {
+        "name": "周广明",
+        "title": "创始人 & CEO",
+        "description": "拥有15年软件开发和项目管理经验，曾任职于多家知名科技企业，对企业数字化转型有深入研究。",
+        "image": "https://cdn.seovx.com/?mom=302"
+      },
+      {
+        "name": "李明",
+        "title": "CTO",
+        "description": "技术专家，专注于架构设计和前沿技术研究，带领团队突破多项技术难题，推动公司技术创新。",
+        "image": "https://cdn.seovx.com/?mom=302"
+      },
+      {
+        "name": "张晓华",
+        "title": "产品总监",
+        "description": "资深产品经理，对用户体验和产品设计有独到见解，主导多款成功产品从0到1的全过程。",
+        "image": "/images/team/product.jpg"
+      }
+    ]
+  },
+  "partners": {
+    "title": "合作伙伴",
+    "subtitle": "与行业领先企业携手共进",
+    "items": [
+      {
+        "name": "Jmix",
+        "image": "/images/partners/jmix.png"
+      },
+      {
+        "name": "晋扬科技",
+        "image": "/images/partners/jinyang.png"
+      },
+      {
+        "name": "蓝凌软件",
+        "image": "/images/partners/landray.png"
+      },
+      {
+        "name": "维格表",
+        "image": "/images/partners/vika.png"
+      },
+      {
+        "name": "三井物产",
+        "image": "/images/partners/mitsui.png"
+      },
+      {
+        "name": "武功山泉",
+        "image": "/images/partners/wgsq.png"
+      },
+      {
+        "name": "用友",
+        "image": "/images/partners/yonyou.png"
+      },
+      {
+        "name": "恩瑞普科技",
+        "image": "/images/partners/nrp.png"
+      }
+    ]
+  }
+} 

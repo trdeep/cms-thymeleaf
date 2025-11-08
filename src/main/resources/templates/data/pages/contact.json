@@ -1,0 +1,157 @@
+{
+  "key": "contact",
+  "pagePath": "/contact.html",
+  "title": "联系我们",
+  "description": "联系深圳市树深计算机系统有限公司，获取软件开发、物联网、App开发、小程序开发等服务。欢迎通过电话、邮件或在线表单联系我们，期待与您合作。",
+  "keywords": "联系树深,软件开发咨询,物联网咨询,App开发咨询,小程序开发咨询,在线咨询",
+  "headerTitle": "联系我们",
+  "headerSubtitle": "期待与您携手共创未来",
+
+  "contactInfo": {
+    "title": "联系方式",
+    "address": {
+      "title": "公司地址",
+      "value": "深圳市龙岗区吉华路268号\n268度园林式文化创意产业园 C302"
+    },
+    "phone": {
+      "title": "联系电话",
+      "value": "13169919969",
+      "display": "13169919969【微信同号】"
+    },
+    "email": {
+      "title": "电子邮箱",
+      "value": "shushen@treedeep.cn"
+    },
+    "hours": {
+      "title": "工作时间",
+      "value": "周一至周五: 9:00 - 18:00\n周末及节假日休息"
+    },
+    "socialTitle": "关注我们"
+  },
+
+  "contactForm": {
+    "title": "在线咨询",
+    "subtitle": "如果您有任何问题或需求，请填写以下表单，我们的团队将尽快与您联系。",
+    "action": "/contact/submit",
+    "nameLabel": "您的姓名",
+    "nameError": "请填写您的姓名",
+    "companyLabel": "公司名称",
+    "phoneLabel": "联系电话",
+    "phoneError": "请填写有效的联系电话",
+    "emailLabel": "电子邮箱",
+    "emailError": "请填写有效的电子邮箱",
+    "serviceLabel": "咨询服务",
+    "serviceDefaultOption": "请选择您感兴趣的服务",
+    "serviceOptions": [
+      {
+        "value": "app",
+        "text": "App开发"
+      },
+      {
+        "value": "miniprogram",
+        "text": "小程序开发"
+      },
+      {
+        "value": "website",
+        "text": "网站/商城建设"
+      },
+      {
+        "value": "erp",
+        "text": "企业管理系统"
+      },
+      {
+        "value": "ai",
+        "text": "AI 技术服务"
+      },
+      {
+        "value": "iot",
+        "text": "物联网项目"
+      },
+      {
+        "value": "hardware",
+        "text": "硬件开发"
+      },
+      {
+        "value": "maintenance",
+        "text": "系统维护"
+      },
+      {
+        "value": "consulting",
+        "text": "技术支持/顾问"
+      },
+      {
+        "value": "other",
+        "text": "其他服务"
+      }
+    ],
+    "messageLabel": "咨询内容",
+    "messageError": "请填写咨询内容",
+    "submitText": "提交咨询",
+    "ajaxErrorText": "抱歉，提交咨询时遇到问题，请稍后重试或直接通过电话/邮件联系我们。",
+    "successMessage": "<i class=\"fa-solid fa-circle-check mr-2\"></i>感谢您的咨询，我们将尽快与您联系！"
+  },
+
+  "map": {
+    "title": "公司位置",
+    "subtitle": "欢迎来访，期待与您面对面交流",
+    "companyName": "深圳市树深计算机系统有限公司",
+    "address": "深圳市龙岗区吉华路268号 268度园林式文化创意产业园 C302",
+    "loadingText": "地图加载中...",
+    "amapLoadingText": "高德地图加载中...",
+    "googleMapLoadingText": "谷歌地图加载中...",
+    "errorText": "地图加载失败，请刷新页面重试",
+    "refreshButtonText": "刷新页面",
+    "locationButtonText": "回到定位点",
+    "locationButtonTitle": "回到定位点",
+    "directionsText": "获取导航路线",
+    "infoWindowTitle": "深圳市树深计算机系统有限公司",
+    "apiKeys": {
+      "amap": "df9cd1f43f11d2f0f605fbc66dd505a1"
+    },
+    "coordinates": {
+      "gcj": {
+        "latitude": 22.629269,
+        "longitude": 114.107480
+      },
+      "wgs": {
+        "latitude": 22.629269,
+        "longitude": 114.107480
+      }
+    },
+    "zoom": 16,
+    "amapUrl": "https://uri.amap.com/navigation?to=114.107480,22.629269,深圳市龙岗区吉华路268号 268度园林式文化创意产业园 C302&mode=car",
+    "googleMapUrl": "https://www.google.com/maps/dir/?api=1&destination=22.629269,114.107480/深圳市龙岗区吉华路268号 268度园林式文化创意产业园 C302",
+    "appleMapUrl": "https://maps.apple.com/?daddr=22.629269,114.107480/深圳市龙岗区吉华路268号 268度园林式文化创意产业园 C302&dirflg=d",
+    "googleMapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.7483175547414!2d114.107480!3d22.629269!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34038acf96adde83:0xa96a2523e9b687a9!2zMjY45YuH5bed6aSQ5rqQ5aSn5a24!5e0!3m2!1szh-CN!2scn!4v1707132222222!5m2!1szh-CN!2scn"
+  },
+
+  "faq": {
+    "title": "常见问题",
+    "subtitle": "以下是客户经常咨询的问题，希望对您有所帮助",
+    "items": [
+      {
+        "question": "开发一个项目需要多长时间？",
+        "answer": "项目开发周期取决于项目的复杂度和规模。简单的网站或小程序可能需要2-4周，而复杂的应用程序或企业管理系统则可能需要3个月以上。我们会在需求沟通阶段为您提供详细的项目计划和时间表。"
+      },
+      {
+        "question": "项目开发费用是如何计算的？",
+        "answer": "项目费用主要取决于功能需求、技术复杂度和开发工时。我们会根据您的具体需求提供详细的报价方案。我们承诺价格透明，没有隐藏费用，并提供分阶段付款选项。"
+      },
+      {
+        "question": "开发完成后是否提供售后服务？",
+        "answer": "是的，我们提供完善的售后服务。所有项目完成后都有质保期，在此期间我们会免费修复任何bug。此外，我们还提供长期的技术支持和运维服务，确保您的系统稳定运行。"
+      },
+      {
+        "question": "如何保障项目的安全和隐私？",
+        "answer": "我们高度重视客户的数据安全和隐私保护。在项目开始前，我们会签署保密协议。在开发过程中，采用安全的开发实践和数据加密技术，确保您的商业机密和用户数据得到最大程度的保护。"
+      }
+    ]
+  },
+
+  "metaTags": {
+    "ogTitle": "联系我们 - 深圳市树深计算机系统有限公司",
+    "ogDescription": "联系树深获取专业的技术解决方案，我们提供软件开发、物联网、App开发、小程序开发等服务，期待与您合作。",
+    "ogImage": "https://www.treedeep.cn/images/og-image.jpg",
+    "twitterCard": "summary_large_image"
+  }
+} 

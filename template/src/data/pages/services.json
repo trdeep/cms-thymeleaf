@@ -1,0 +1,220 @@
+{
+  "key": "services",
+  "pagePath": "services",
+  "title": "业务服务",
+  "description": "专业的软硬件开发解决方案，助力企业数字化转型。我们提供App开发、小程序开发、企业网站建设、管理系统开发等多种技术服务。",
+  "keywords": "软件开发,App开发,小程序开发,企业网站,管理系统,物联网,硬件开发",
+  "headerTitle": "业务服务",
+  "headerSubtitle": "专业的软硬件开发解决方案，助力企业数字化转型",
+  "serviceNav": [
+    {
+      "id": "app",
+      "title": "App开发"
+    },
+    {
+      "id": "miniProgram",
+      "title": "小程序开发"
+    },
+    {
+      "id": "website",
+      "title": "企业网站建设"
+    },
+    {
+      "id": "erp",
+      "title": "管理系统开发"
+    },
+    {
+      "id": "maintenance",
+      "title": "系统维护"
+    },
+    {
+      "id": "ai",
+      "title": "AI技术服务"
+    },
+    {
+      "id": "hardware",
+      "title": "硬件开发"
+    },
+    {
+      "id": "iot",
+      "title": "物联网项目"
+    }
+  ],
+  "serviceDetails": [
+    {
+      "id": "app",
+      "title": "App开发",
+      "description": "我们提供iOS、Android和鸿蒙平台的原生应用开发，以及基于Flutter、React Native、Uniapp等框架的跨平台应用开发服务，从UI/UX设计到后端开发再到上线发布，提供全流程支持。我们专注于创建高性能、易用且安全的移动应用，帮助企业提升用户体验和业务效率。",
+      "image": "https://picsum.photos/seed/app/600/400",
+      "imageAlt": "App开发服务展示",
+      "isImageRight": false,
+      "features": [
+        "原生App开发（iOS & Android & HarmonyOS）",
+        "跨平台解决方案（Flutter & React Native & Uniapp）",
+        "UI/UX设计与用户体验优化",
+        "应用性能优化与安全加固",
+        "应用商店发布与ASO优化",
+        "持续更新维护服务"
+      ],
+      "buttonText": "了解更多详情",
+      "buttonUrl": "/contact"
+    },
+    {
+      "id": "miniProgram",
+      "title": "小程序开发",
+      "description": "我们提供微信、支付宝、百度等多平台小程序开发服务，帮助企业快速搭建轻量级应用，触达更多用户。我们的小程序开发注重性能优化与用户体验，提供完整的开发、发布与运营支持。",
+      "image": "https://picsum.photos/seed/miniProgram/600/400",
+      "imageAlt": "小程序开发服务展示",
+      "isImageRight": true,
+      "features": [
+        "微信、支付宝、百度等多平台小程序开发",
+        "小程序商城与营销工具开发",
+        "企业微信应用与私域流量解决方案",
+        "小程序云开发与性能优化",
+        "小程序数据分析与增长策略",
+        "定期更新与功能迭代"
+      ],
+      "buttonText": "了解更多详情",
+      "buttonUrl": "/contact"
+    },
+    {
+      "id": "website",
+      "title": "企业网站建设",
+      "description": "我们提供专业的企业网站设计与开发服务，从品牌官网到电子商务平台，为企业打造具有视觉冲击力和营销力的网络形象。我们的网站开发注重响应式设计、SEO优化和用户体验，帮助企业提高在线曝光度和转化率。",
+      "image": "https://picsum.photos/seed/website/600/400",
+      "imageAlt": "企业网站建设服务展示",
+      "isImageRight": false,
+      "features": [
+        "企业官网与品牌形象设计",
+        "响应式网站开发（适配PC、平板与手机）",
+        "电子商务平台与在线支付解决方案",
+        "SEO优化与搜索引擎友好设计",
+        "网站性能优化与安全防护",
+        "内容管理系统（CMS）定制"
+      ],
+      "buttonText": "了解更多详情",
+      "buttonUrl": "/cases"
+    },
+    {
+      "id": "erp",
+      "title": "管理系统开发",
+      "description": "我们提供企业级管理系统开发服务，包括ERP、CRM、OA等系统的定制开发。我们根据企业业务流程和管理需求，打造符合企业实际情况的信息化解决方案，提高企业内部协作效率和数据管理能力。",
+      "image": "https://picsum.photos/seed/erp/600/400",
+      "imageAlt": "管理系统开发服务展示",
+      "isImageRight": true,
+      "features": [
+        "ERP企业资源计划系统开发",
+        "CRM客户关系管理系统开发",
+        "OA办公自动化系统开发",
+        "供应链管理系统开发",
+        "人力资源管理系统开发",
+        "数据分析与商业智能系统开发"
+      ],
+      "buttonText": "了解更多详情",
+      "buttonUrl": "/contact"
+    },
+    {
+      "id": "maintenance",
+      "title": "系统维护",
+      "description": "我们提供软件系统维护与升级服务，帮助企业保持系统稳定运行并根据业务发展需求进行功能更新和性能优化。我们的维护服务包括定期检查、故障排除、安全加固和性能优化等方面，为企业提供全方位的技术支持。",
+      "image": "https://picsum.photos/seed/maintenance/600/400",
+      "imageAlt": "系统维护服务展示",
+      "isImageRight": false,
+      "features": [
+        "系统监控与故障排除",
+        "安全漏洞修复与防护",
+        "数据备份与恢复方案",
+        "性能优化与系统升级",
+        "功能更新与迭代开发",
+        "技术支持与问题响应"
+      ],
+      "buttonText": "了解更多详情",
+      "buttonUrl": "/contact"
+    },
+    {
+      "id": "ai",
+      "title": "AI技术服务",
+      "description": "人工智能正在重塑各行各业的发展模式。我们提供一站式AI技术服务，从智能算法研发、数据处理到模型部署，帮助企业快速实现AI技术落地，提升核心竞争力。",
+      "image": "https://picsum.photos/seed/aii/600/400",
+      "imageAlt": "AI技术服务展示",
+      "isImageRight": true,
+      "features": [
+        "大语言模型应用开发与定制",
+        "计算机视觉解决方案",
+        "智能推荐系统开发",
+        "AI模型训练与优化",
+        "智能客服与聊天机器人"
+      ],
+      "buttonText": "了解更多详情",
+      "buttonUrl": "/contact"
+    },
+    {
+      "id": "hardware",
+      "title": "硬件开发",
+      "description": "我们提供硬件产品设计与开发服务，包括电路设计、PCB布局、嵌入式系统开发等。我们的硬件开发团队拥有丰富的产品开发经验，能够帮助企业将创新想法转化为实际产品，加速产品上市进程。",
+      "image": "https://picsum.photos/seed/hardware/600/400",
+      "imageAlt": "硬件开发服务展示",
+      "isImageRight": false,
+      "features": [
+        "电子产品硬件设计与开发",
+        "PCB设计与布局优化",
+        "嵌入式系统开发",
+        "固件开发与调试",
+        "产品原型制作与测试",
+        "小批量生产与供应链管理"
+      ],
+      "buttonText": "了解更多详情",
+      "buttonUrl": "/contact"
+    },
+    {
+      "id": "iot",
+      "title": "物联网项目开发",
+      "description": "我们提供物联网(IoT)解决方案开发服务，帮助企业实现设备互联、数据采集与分析、远程控制等功能。我们的物联网开发团队拥有丰富的硬件接入、云平台搭建和移动端开发经验，能够为制造业、农业、智能家居等领域提供一站式物联网解决方案。",
+      "image": "https://picsum.photos/seed/iot/600/400",
+      "imageAlt": "物联网项目开发服务展示",
+      "isImageRight": true,
+      "features": [
+        "物联网设备连接与数据采集",
+        "物联网云平台搭建",
+        "实时数据监控与分析系统",
+        "设备远程控制与管理",
+        "边缘计算解决方案",
+        "物联网安全解决方案"
+      ],
+      "buttonText": "了解更多详情",
+      "buttonUrl": "/contact"
+    }
+  ],
+  "serviceProcess": {
+    "title": "我们的服务流程",
+    "subtitle": "透明高效的服务流程，确保项目顺利交付",
+    "steps": [
+      {
+        "title": "需求沟通",
+        "description": "深入了解客户业务需求，进行详细的需求分析与规划，确定项目目标和范围",
+        "icon": "fa-solid fa-comments"
+      },
+      {
+        "title": "方案设计",
+        "description": "根据需求制定详细的技术方案和项目计划，包括功能规划、技术架构等",
+        "icon": "fa-solid fa-file-contract"
+      },
+      {
+        "title": "开发实施",
+        "description": "专业团队按照规划进行设计开发，定期沟通项目进展，确保项目质量",
+        "icon": "fa-solid fa-code"
+      },
+      {
+        "title": "测试交付",
+        "description": "严格的测试与验收流程，确保产品稳定可靠，提供上线部署与运维服务",
+        "icon": "fa-solid fa-check-double"
+      }
+    ]
+  },
+  "contactCTA": {
+    "title": "准备开始您的项目？",
+    "subtitle": "联系我们，获取免费咨询和方案建议",
+    "buttonText": "立即咨询",
+    "buttonUrl": "/contact"
+  }
+} 

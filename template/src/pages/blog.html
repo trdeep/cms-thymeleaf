@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html th:lang="${site.defaultLanguage?:'zh-CN'}" th:with="pageKey='blog'" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${page.title}, ${page.description}, ${page.keywords})}">
+  <title>技术博客</title>
+  <style>
+    /* Animation for blog header background zoom */
+    @keyframes blogBgZoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.12); } /* Increased zoom */
+    }
+    .animate-blog-zoom {
+      animation: blogBgZoom 10s linear infinite alternate; /* 10s duration, loops back and forth */
+    }
+  </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-100">
+
+  <!-- 导航栏 -->
+  <div th:replace="~{fragments/header :: header(${pageKey})}"></div>
+
+  <!-- 页面头部 - Slideshow Background -->
+  <section class="py-16 sm:py-20 md:py-24 relative overflow-hidden bg-gray-700" id="blog-header-slideshow">
+    <!-- Background Images -->
+    <div class="absolute inset-0 z-0">
+      <div th:each="bg, iter : ${page.headerBackgrounds}" 
+           class="blog-header-bg absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000 ease-in-out"
+           th:style="'background-image: url(\'' + @{${bg}} + '\');'"
+           th:classappend="${iter.first} ? 'opacity-30' : 'opacity-0'"> 
+      </div>
+      <!-- Overlay using primary theme color, increased opacity, and backdrop blur -->
+      <div class="absolute inset-0 bg-primary opacity-75 backdrop-blur-sm"></div> 
+    </div>
+
+    <!-- Content -->
+    <div class="container mx-auto px-4 sm:px-6 relative z-10">
+      <div class="text-center text-white">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 text-shadow" th:text="${page.headerTitle}">技术博客</h1>
+        <!-- Subtitle Slideshow Container -->
+        <div class="relative h-8"> <!-- Fixed height container for subtitles -->
+          <p th:each="subtitle, iter : ${page.headerSubtitles}"
+             class="blog-header-subtitle absolute inset-x-0 text-lg sm:text-xl text-blue-100 max-w-2xl mx-auto transition-opacity duration-700 ease-in-out"
+             th:classappend="${iter.first} ? 'opacity-100' : 'opacity-0'"
+             th:text="${subtitle}">
+            <!-- Subtitle goes here -->
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主要内容区域 -->
+  <section class="py-12 sm:py-16">
+    <div class="container mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row gap-8">
+
+        <!-- 左侧文章列表 -->
+        <main class="w-full lg:w-3/4">
+          <div class="space-y-8">
+            <!-- 单个博客文章预览 -->
+            <article th:each="post : ${blogPosts}" class="bg-white rounded-lg shadow-md overflow-hidden">
+              <a th:href="@{'/blog/' + ${post.id}}" class="block group">
+                <img th:if="${post.image}" th:src="@{${post.image}}" th:alt="${post.title}" 
+                     class="w-full h-56 sm:h-64 object-cover group-hover:opacity-90 transition-opacity"
+                     width="800" height="450"
+                     loading="lazy">
+              </a>
+              <div class="p-6">
+                <div class="mb-3 text-sm text-gray-500">
+                  <span th:text="${post.author}">作者</span> &bull; 
+                  <time th:datetime="${post.date}" th:text="${post.date}">2024-04-15</time> &bull;
+                  <a th:href="@{'/blog?category=' + ${post.category.key}}" 
+                     class="text-primary hover:underline" 
+                     th:text="${post.category.name}">技术分享</a>
+                </div>
+                <h2 class="text-2xl font-bold text-secondary mb-3">
+                  <a th:href="@{'/blog/' + ${post.id}}" class="hover:text-primary transition-colors" th:text="${post.title}">
+                    文章标题
+                  </a>
+                </h2>
+                <p class="text-gray-600 mb-4 line-clamp-3" th:text="${post.summary}">
+                  文章摘要...
+                </p>
+                <div class="flex flex-wrap gap-2 mb-4">
+                  <a th:each="tag : ${post.tags}" 
+                     th:href="@{'/blog?tag=' + ${#strings.toLowerCase(tag)}}" 
+                     class="px-2 py-1 bg-gray-100 text-xs rounded hover:bg-gray-200 transition-colors"
+                     th:text="${tag}">
+                    标签
+                  </a>
+                </div>
+                
+                <div class="flex items-center justify-between">
+                  <a th:href="@{'/blog/' + ${post.id}}" class="text-primary font-medium inline-flex items-center hover:underline">
+                    阅读全文 <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
+                  </a>
+                  
+                  <!-- 评论和点赞计数 -->
+                  <div class="flex items-center space-x-4 text-sm text-gray-500">
+                    <span th:with="commentCount=${post.commentCount ?: 0}" class="flex items-center">
+                      <i class="fa-regular fa-comment mr-1"></i>
+                      <span th:text="${commentCount}">0</span>
+                    </span>
+                    <span th:with="likeCount=${post.likeCount ?: 0}" class="flex items-center">
+                      <i class="fa-regular fa-thumbs-up mr-1"></i>
+                      <span th:text="${likeCount}">0</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 分页导航 -->
+            <nav th:if="${totalPages > 1}" aria-label="博客分页">
+              <ul class="flex justify-center space-x-2">
+                <!-- 上一页 -->
+                <li>
+                  <a th:if="${currentPage > 0}" 
+                     th:href="@{/blog(page=${currentPage - 1})}" 
+                     class="px-4 py-2 bg-white rounded shadow-sm text-gray-700 hover:bg-gray-100 transition-colors">
+                    <i class="fa-solid fa-chevron-left text-sm"></i>
+                  </a>
+                  <span th:unless="${currentPage > 0}" 
+                        class="px-4 py-2 bg-gray-200 rounded shadow-sm text-gray-400 cursor-not-allowed">
+                    <i class="fa-solid fa-chevron-left text-sm"></i>
+                  </span>
+                </li>
+                <!-- 页码 -->
+                <li th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+                  <a th:if="${i != currentPage}" 
+                     th:href="@{/blog(page=${i})}" 
+                     class="px-4 py-2 bg-white rounded shadow-sm text-gray-700 hover:bg-gray-100 transition-colors"
+                     th:text="${i + 1}">1</a>
+                  <span th:unless="${i != currentPage}" 
+                        class="px-4 py-2 bg-primary text-white rounded shadow-sm font-semibold"
+                        th:text="${i + 1}">1</span>
+                </li>
+                <!-- 下一页 -->
+                <li>
+                  <a th:if="${currentPage < totalPages - 1}" 
+                     th:href="@{/blog(page=${currentPage + 1})}" 
+                     class="px-4 py-2 bg-white rounded shadow-sm text-gray-700 hover:bg-gray-100 transition-colors">
+                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                  </a>
+                  <span th:unless="${currentPage < totalPages - 1}" 
+                        class="px-4 py-2 bg-gray-200 rounded shadow-sm text-gray-400 cursor-not-allowed">
+                    <i class="fa-solid fa-chevron-right text-sm"></i>
+                  </span>
+                </li>
+              </ul>
+            </nav>
+            
+          </div>
+        </main>
+
+        <!-- 右侧侧边栏 -->
+        <div th:replace="~{fragments/blog-sidebar :: blogSidebar(${page.sidebar})}"></div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <div th:replace="~{fragments/footer :: footer}"></div>
+
+  <!-- Include Countdown Script -->
+  <th:block th:replace="~{fragments/blog-sidebar :: countdownScript}"></th:block>
+  
+  <!-- Include Weather Script -->
+  <th:block th:replace="~{fragments/blog-sidebar :: weatherScript}"></th:block>
+  
+  <!-- Blog Header Slideshow Script -->
+  <script th:inline="javascript">
+    /*<![CDATA[*/
+    document.addEventListener('DOMContentLoaded', function() {
+        const headerSection = document.getElementById('blog-header-slideshow');
+        if (!headerSection) return;
+
+        const bgSlides = headerSection.querySelectorAll('.blog-header-bg');
+        const subtitleSlides = headerSection.querySelectorAll('.blog-header-subtitle');
+        const slideCount = Math.min(bgSlides.length, subtitleSlides.length); // Ensure counts match
+        let currentSlideIndex = 0;
+        let intervalId = null;
+
+        function showSlide(index) {
+            if (index < 0 || index >= slideCount) return;
+
+            bgSlides.forEach((slide, i) => {
+                const isActive = (i === index);
+                slide.classList.toggle('opacity-30', isActive);
+                slide.classList.toggle('opacity-0', !isActive);
+                // Add/Remove animation class
+                slide.classList.toggle('animate-blog-zoom', isActive); 
+            });
+            subtitleSlides.forEach((slide, i) => {
+                slide.classList.toggle('opacity-100', i === index);
+                slide.classList.toggle('opacity-0', i !== index);
+            });
+            currentSlideIndex = index;
+        }
+
+        function nextSlide() {
+            const nextIndex = (currentSlideIndex + 1) % slideCount;
+            showSlide(nextIndex);
+        }
+
+        if (slideCount > 1) {
+            // Initialize first slide
+            showSlide(0);
+            // Start the slideshow
+            intervalId = setInterval(nextSlide, 5000); // Change slide every 5 seconds
+        }
+    });
+    /*]]>*/
+  </script>
+
+</body>
+</html> 

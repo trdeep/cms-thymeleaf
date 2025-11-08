@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@keyframes slowZoom {
+  0% {
+    transform: scale(1) translate(var(--move-x, 0), var(--move-y, 0));
+  }
+  100% {
+    transform: scale(1.1) translate(var(--move-x, 0), var(--move-y, 0));
+  }
+}
+.animate-slow-zoom {
+  animation: slowZoom 7s ease-out forwards;
+}
+
+/* Make mouse movement work with zoom animation */
+.slide {
+  will-change: transform;
+  transform-origin: center;
+}
+
+/* Ensure the first slide background is always visible */
+.slide-bg {
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-section {
+  background-color: rgba(30, 58, 138, 0.8); /* 深蓝色背景作为加载前的占位 */
+}
+
+.content-slide {
+  pointer-events: none; /* 默认不接收鼠标事件 */
+  z-index: 0;
+}
+
+.content-slide.opacity-100 {
+  pointer-events: auto; /* 当显示时才接收鼠标事件 */
+  z-index: 10; /* 提高可见幻灯片的层级 */
+}
+

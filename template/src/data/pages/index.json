@@ -1,0 +1,194 @@
+{
+  "key": "index",
+  "pagePath": "index.html",
+  "title": "深圳市树深计算机系统有限公司 - 专业软硬件开发解决方案",
+  "description": "深圳市树深计算机系统有限公司提供专业的软硬件开发定制解决方案，涵盖App、小程序、网站建设、物联网、AI技术服务等，助力企业数字化转型。",
+  "keywords": "软件开发, 硬件开发, App开发, 小程序开发, 网站建设, 物联网, AI, 人工智能, 系统开发, 深圳, 树深计算机",
+  "heroSlides": [
+    {
+      "backgroundImage": "images/hero/slide1.jpg",
+      "tag": "软硬件开发专家",
+      "title": "专业软硬件开发<br><span class=\"text-blue-200\">定制解决方案</span>",
+      "description": "深圳市树深计算机系统有限公司，提供全栈技术创新服务，专注于打造卓越的用户体验与可靠的商业价值",
+      "primaryButton": {
+        "text": "了解我们的服务",
+        "url": "services"
+      },
+      "secondaryButton": {
+        "text": "联系我们",
+        "url": "contact"
+      }
+    },
+    {
+      "backgroundImage": "images/hero/slide2.jpg",
+      "tag": "行业领先技术",
+      "title": "智能物联网解决方案<br><span class=\"text-blue-200\">连接万物</span>",
+      "description": "提供智能物联网解决方案，覆盖智慧城市、农业、家居等。融合软硬件创新，让技术成为业务增长引擎",
+      "primaryButton": {
+        "text": "探索解决方案",
+        "url": "solutions"
+      },
+      "secondaryButton": {
+        "text": "查看成功案例",
+        "url": "cases"
+      }
+    },
+    {
+      "backgroundImage": "images/hero/slide3.jpg",
+      "tag": "应用开发专家",
+      "title": "移动应用开发专家<br><span class=\"text-blue-200\">连接您与用户</span>",
+      "description": "iOS、Android、鸿蒙原生应用、微信/支付宝小程序、H5应用一站式开发，打造极致用户体验的数字产品",
+      "primaryButton": {
+        "text": "查看App服务",
+        "url": "services#app"
+      },
+      "secondaryButton": {
+        "text": "免费咨询",
+        "url": "contact"
+      }
+    },
+    {
+      "backgroundImage": "images/hero/slide4.jpg",
+      "tag": "AI技术服务",
+      "title": "人工智能解决方案<br><span class=\"text-blue-200\">智能化升级</span>",
+      "description": "大语言模型应用开发、计算机视觉解决方案、智能推荐系统，以先进AI技术赋能，助力企业全面提升效率与竞争力",
+      "primaryButton": {
+        "text": "了解AI服务",
+        "url": "services#ai"
+      },
+      "secondaryButton": {
+        "text": "免费咨询",
+        "url": "contact"
+      }
+    },
+    {
+      "backgroundImage": "images/hero/slide5.jpg",
+      "tag": "网站建设服务",
+      "title": "企业品牌官网建设<br><span class=\"text-blue-200\">提升形象与转化</span>",
+      "description": "响应式设计、SEO优化、内容管理系统、企业展示型网站、电商网站、定制化功能开发，一站式网站建设服务",
+      "primaryButton": {
+        "text": "网站建设方案",
+        "url": "services#website"
+      },
+      "secondaryButton": {
+        "text": "查看网站案例",
+        "url": "cases#website"
+      }
+    }
+  ],
+  "services": {
+    "title": "我们的服务",
+    "subtitle": "提供全方位的软硬件开发解决方案，助力企业数字化转型",
+    "allServicesUrl": "services",
+    "allServicesText": "查看全部服务",
+    "items": [
+      {
+        "title": "App开发",
+        "description": "原生/跨平台定制iOS、Android与鸿蒙应用开发，打造流畅用户体验与功能完善的移动应用",
+        "icon": "fa-solid fa-mobile-screen",
+        "url": "services#app"
+      },
+      {
+        "title": "小程序开发",
+        "description": "微信、支付宝等平台小程序定制开发，轻量级解决方案满足多样化业务需求",
+        "icon": "fa-solid fa-compass",
+        "url": "services#miniprogram"
+      },
+      {
+        "title": "企业网站建设",
+        "description": "响应式网站设计与开发，展示企业形象，提升品牌价值与网络营销效果",
+        "icon": "fa-solid fa-globe",
+        "url": "services#website"
+      },
+      {
+        "title": "企业管理系统",
+        "description": "定制ERP、WMS、CRM、OA等企业级应用，优化业务流程，提高管理效率",
+        "icon": "fa-solid fa-building-columns",
+        "url": "services#erp"
+      },
+      {
+        "title": "物联网项目",
+        "description": "智能硬件与软件系统集成，实现数据采集、分析和智能控制的物联网解决方案",
+        "icon": "fa-solid fa-network-wired",
+        "url": "services#iot"
+      },
+      {
+        "title": "AI技术服务",
+        "description": "大语言模型应用、计算机视觉、智能推荐系统，帮助企业实现智能化升级",
+        "icon": "fa-solid fa-brain",
+        "url": "services#ai"
+      }
+    ]
+  },
+  "aboutUs": {
+    "title": "关于树深",
+    "content": "<p class=\"text-gray-600 mb-4 sm:mb-6 leading-relaxed\">深圳市树深计算机系统有限公司是一家专注于软硬件开发的高新技术企业，致力于为企业提供一站式技术解决方案。我们的团队由经验丰富的工程师和设计师组成，拥有丰富的项目经验和技术积累。</p><p class=\"text-gray-600 mb-6 sm:mb-8 leading-relaxed\">公司业务涵盖App开发、小程序开发、网站建设、商城建设、企业管理系统、物联网项目和硬件开发、AI技术服务、系统维护、二次开发等多个领域，能够为客户提供从需求分析、设计开发到上线运维的全流程服务。</p>",
+    "image": "images/about-us.jpg",
+    "imageAlt": "树深计算机系统有限公司团队或办公环境",
+    "features": [
+      {
+        "icon": "fa-solid fa-check-circle",
+        "text": "专业团队"
+      },
+      {
+        "icon": "fa-solid fa-check-circle",
+        "text": "定制方案"
+      },
+      {
+        "icon": "fa-solid fa-check-circle",
+        "text": "优质服务"
+      },
+      {
+        "icon": "fa-solid fa-check-circle",
+        "text": "持续创新"
+      }
+    ],
+    "buttonText": "了解更多",
+    "buttonUrl": "about"
+  },
+  "cases": {
+    "title": "精选案例",
+    "subtitle": "我们的创新解决方案，助力客户业务成功",
+    "allCasesUrl": "cases",
+    "allCasesText": "查看更多案例",
+    "items": [
+      {
+        "title": "某集团企业管理系统",
+        "description": "为大型制造企业开发的一体化管理系统，整合ERP、CRM、供应链管理等功能模块",
+        "image": "images/cases/case1.jpg",
+        "url": "cases"
+      },
+      {
+        "title": "智慧农业物联网系统",
+        "description": "集环境监测、设备控制于一体的农业物联网解决方案，实现智能化管理与决策",
+        "image": "images/cases/case2.jpg",
+        "url": "cases"
+      },
+      {
+        "title": "综合电商平台App",
+        "description": "覆盖iOS与Android的全功能电商应用，包含商品展示、在线支付、物流跟踪等功能",
+        "image": "images/cases/case3.jpg",
+        "url": "cases"
+      }
+    ]
+  },
+  "contact": {
+    "title": "联系我们",
+    "subtitle": "期待与您携手共创未来",
+    "buttonText": "在线咨询",
+    "buttonUrl": "contact",
+    "address": {
+      "title": "公司地址",
+      "value": "深圳市龙岗区吉华路268号<br>268度园林式文化创意产业园 C302"
+    },
+    "phone": {
+      "title": "联系电话",
+      "value": "13169919969",
+      "display": "13169919969【微信同号】"
+    },
+    "email": {
+      "title": "电子邮箱",
+      "value": "shushen@treedeep.cn"
+    }
+  }
+} 

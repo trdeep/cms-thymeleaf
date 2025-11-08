@@ -1,0 +1,247 @@
+{
+  "key": "download",
+  "pagePath": "download",
+  "title": "下载中心",
+  "description": "深圳市树深计算机系统有限公司下载中心，提供产品宣传册、技术文档、软件下载和开发工具等资源，助力您了解和使用我们的产品与服务。",
+  "keywords": "树深,下载,树深下载,技术文档下载,软件下载,开发工具,产品资料,SDK下载",
+  "headerTitle": "下载中心",
+  "headerSubtitle": "获取产品资料、技术文档和软件更新",
+
+  "downloadCategories": [
+    {
+      "id": "all",
+      "title": "全部资源",
+      "isActive": true
+    },
+    {
+      "id": "brochures",
+      "title": "产品宣传册",
+      "isActive": false
+    },
+    {
+      "id": "docs",
+      "title": "技术文档",
+      "isActive": false
+    },
+    {
+      "id": "software",
+      "title": "软件下载",
+      "isActive": false
+    },
+    {
+      "id": "tools",
+      "title": "开发工具",
+      "isActive": false
+    }
+  ],
+
+  "brochures": {
+    "title": "产品宣传册",
+    "items": [
+      {
+        "title": "公司介绍",
+        "description": "深圳市树深计算机系统有限公司企业宣传手册",
+        "icon": "fa-solid fa-file-pdf",
+        "date": "2023-11-20",
+        "size": "2.5MB",
+        "downloadUrl": "#"
+      },
+      {
+        "title": "智能制造解决方案",
+        "description": "面向制造业的智能工厂整体解决方案详细介绍",
+        "icon": "fa-solid fa-file-pdf",
+        "date": "2023-10-15",
+        "size": "3.8MB",
+        "downloadUrl": "#"
+      },
+      {
+        "title": "物联网产品介绍",
+        "description": "物联网智能硬件产品线介绍",
+        "icon": "fa-solid fa-file-pdf",
+        "date": "2023-09-18",
+        "size": "4.2MB",
+        "downloadUrl": "#"
+      }
+    ]
+  },
+
+  "docs": {
+    "title": "技术文档",
+    "items": [
+      {
+        "title": "智能传感器用户手册",
+        "description": "智能环境监测传感器安装和使用指南",
+        "icon": "fa-solid fa-book",
+        "date": "2023-11-05",
+        "size": "1.7MB",
+        "downloadUrl": "#"
+      },
+      {
+        "title": "物联网平台接口文档",
+        "description": "物联网云平台API接口说明文档",
+        "icon": "fa-solid fa-book",
+        "date": "2023-10-22",
+        "size": "2.3MB",
+        "downloadUrl": "#"
+      },
+      {
+        "title": "工厂设备联网白皮书",
+        "description": "工业设备联网技术白皮书",
+        "icon": "fa-solid fa-book",
+        "date": "2023-09-30",
+        "size": "3.1MB",
+        "downloadUrl": "#"
+      }
+    ]
+  },
+
+  "software": {
+    "title": "软件下载",
+    "sections": [
+      {
+        "title": "SDK 下载",
+        "icon": "fa-solid fa-code",
+        "items": [
+          {
+            "title": "设备管理客户端（Windows版）",
+            "description": "智能设备管理PC客户端",
+            "icon": "fa-solid fa-desktop",
+            "version": "v2.3.1",
+            "date": "2023-11-15",
+            "size": "58.5MB",
+            "downloadUrl": "#"
+          },
+          {
+            "title": "设备管理客户端（Mac版）",
+            "description": "智能设备管理Mac客户端",
+            "icon": "fa-solid fa-desktop",
+            "version": "v2.3.0",
+            "date": "2023-11-10",
+            "size": "62.1MB",
+            "downloadUrl": "#"
+          },
+          {
+            "title": "智能控制App（Android版）",
+            "description": "智能设备控制移动应用",
+            "icon": "fa-solid fa-mobile-screen",
+            "version": "v3.1.0",
+            "date": "2023-11-08",
+            "size": "32.7MB",
+            "downloadUrl": "#"
+          },
+          {
+            "title": "智能控制App（iOS版）",
+            "description": "智能设备控制移动应用",
+            "icon": "fa-solid fa-mobile-screen",
+            "version": "v3.0.5",
+            "date": "2023-11-05",
+            "size": "38.2MB",
+            "downloadUrl": "#"
+          },
+          {
+            "title": "设备固件",
+            "description": "智能设备固件更新包",
+            "icon": "fa-solid fa-microchip",
+            "version": "v1.5.2",
+            "date": "2023-10-25",
+            "size": "12.3MB",
+            "downloadUrl": "#"
+          }
+        ]
+      },
+      {
+        "title": "API 文档",
+        "icon": "fa-solid fa-book",
+        "items": [
+          {
+            "title": "API开发指南",
+            "description": "平台API接入开发指南",
+            "icon": "fa-solid fa-file-code",
+            "version": "v2.0.1",
+            "date": "2023-11-12",
+            "size": "3.5MB",
+            "downloadUrl": "#"
+          },
+          {
+            "title": "接口文档",
+            "description": "RESTful API参考文档",
+            "icon": "fa-solid fa-file-code",
+            "version": "v2.1.0",
+            "date": "2023-11-08",
+            "size": "2.8MB",
+            "downloadUrl": "#"
+          },
+          {
+            "title": "SDK开发示例",
+            "description": "SDK使用代码示例集",
+            "icon": "fa-solid fa-file-code",
+            "version": "v1.8.5",
+            "date": "2023-10-20",
+            "size": "4.2MB",
+            "downloadUrl": "#"
+          }
+        ]
+      }
+    ]
+  },
+
+  "tools": {
+    "title": "开发工具",
+    "items": [
+      {
+        "title": "IoT设备接入SDK",
+        "description": "IoT设备快速接入开发工具包",
+        "icon": "fa-solid fa-code",
+        "version": "v2.0.3",
+        "date": "2023-11-10",
+        "size": "8.5MB",
+        "downloadUrl": "#"
+      },
+      {
+        "title": "模拟设备工具",
+        "description": "IoT设备模拟测试工具",
+        "icon": "fa-solid fa-microchip",
+        "version": "v1.3.2",
+        "date": "2023-10-28",
+        "size": "6.2MB",
+        "downloadUrl": "#"
+      },
+      {
+        "title": "数据分析工具包",
+        "description": "IoT数据分析和可视化工具",
+        "icon": "fa-solid fa-chart-line",
+        "version": "v2.1.0",
+        "date": "2023-10-15",
+        "size": "12.7MB",
+        "downloadUrl": "#"
+      },
+      {
+        "title": "系统对接示例",
+        "description": "与第三方系统对接示例代码",
+        "icon": "fa-solid fa-plug",
+        "version": "v1.2.1",
+        "date": "2023-09-25",
+        "size": "5.3MB",
+        "downloadUrl": "#"
+      }
+    ]
+  },
+
+  "mobileGuide": {
+    "title": "快速导航提示",
+    "tips": [
+      {
+        "icon": "fa-solid fa-circle-arrow-right",
+        "text": "轻点上方分类按钮可快速跳转到对应资源"
+      },
+      {
+        "icon": "fa-solid fa-magnifying-glass",
+        "text": "输入关键词可立即筛选资源"
+      },
+      {
+        "icon": "fa-solid fa-table-cells",
+        "text": "左右滑动可查看表格完整内容"
+      }
+    ]
+  }
+} 
